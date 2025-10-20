@@ -5,6 +5,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { useToast } from "@/hooks/use-toast";
 
 const destinations = [
   {
@@ -84,103 +85,126 @@ const destinations = [
 ];
 
 export default function PopularDestinations() {
+  const { toast } = useToast();
+
+  const handleBooking = (destinationTitle: string, price: string) => {
+    toast({
+      title: "🙏 Booking Request Received!",
+      description: (
+        <div className="mt-2 space-y-2">
+          <p className="font-semibold text-[hsl(var(--sacred-saffron))]">
+            {destinationTitle}
+          </p>
+          <p className="text-sm">Price: <span className="font-bold">{price}/person</span></p>
+          <p className="text-xs text-[hsl(var(--muted-foreground))]">
+            Our team will contact you shortly to confirm your pilgrimage booking.
+          </p>
+        </div>
+      ),
+      duration: 5000,
+    });
+  };
+
   return (
-    <section className="w-full px-8 lg:px-24 py-20 bg-gradient-to-b from-white to-[hsl(var(--background))]">
-      <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between mb-12 gap-6">
+    <section className="w-full px-4 sm:px-8 lg:px-24 py-12 sm:py-20 bg-[hsl(var(--background))]">
+      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between mb-8 sm:mb-12 gap-4 sm:gap-6 px-2 sm:px-0">
         <div>
           <div className="inline-block px-4 py-2 rounded-full bg-[hsl(var(--sacred-saffron))/10] mb-4">
             <span className="text-[hsl(var(--sacred-saffron))] font-['Lato'] font-semibold text-sm tracking-wide">
               SACRED DESTINATIONS
             </span>
           </div>
-          <h2 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-4xl lg:text-5xl font-bold leading-tight">
+          <h2 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4">
             Tirupati Region
             <br />
-            <span className="text-gradient">Sacred Destinations</span>
+            <span className="bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] bg-clip-text text-transparent">
+              Sacred Destinations
+            </span>
           </h2>
-          <p className="text-[hsl(var(--muted-foreground))] font-['Lato'] text-lg mt-4 max-w-xl">
-            Explore divine temples, historic forts, scenic waterfalls, and natural wonders in and around Tirupati
+          <p className="text-[hsl(var(--muted-foreground))] font-['Lato'] text-sm sm:text-base max-w-xl">
+            Explore divine temples, historic forts, and scenic waterfalls in and around Tirupati
           </p>
         </div>
       </div>
 
-      <Carousel
-        opts={{
-          align: "start",
-          loop: true,
-        }}
-        className="w-full"
-      >
-        <CarouselContent className="-ml-4">
-          {destinations.map((destination, index) => (
-            <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
-              <div className="group relative bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-[hsl(var(--sacred-saffron))]">
-                {/* Featured badge */}
+      <div className="relative px-2 sm:px-0">
+        <Carousel
+          opts={{
+            align: "start",
+            loop: true,
+            dragFree: true,
+          }}
+          className="w-full"
+        >
+          <CarouselContent className="-ml-2 sm:-ml-4">
+            {destinations.map((destination, index) => (
+              <CarouselItem key={index} className="pl-2 sm:pl-4 basis-[85%] sm:basis-[75%] md:basis-1/2 lg:basis-1/3">
+              <div className="group h-full bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-[hsl(var(--border))]">
+                {/* Featured badge - cleaner design */}
                 {destination.featured && (
-                  <div className="absolute top-4 right-4 z-10 px-4 py-2 rounded-full bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] text-white text-xs font-bold shadow-lg">
-                    ⭐ MOST POPULAR
+                  <div className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md bg-[hsl(var(--sacred-saffron))] text-white text-[10px] font-bold uppercase tracking-wider">
+                    Popular
                   </div>
                 )}
 
-                {/* Image */}
-                <div className="relative h-64 overflow-hidden">
+                {/* Image - reduced height for cleaner look */}
+                <div className="relative h-48 overflow-hidden">
                   <img
                     src={destination.image}
                     alt={destination.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
                   
-                  {/* Duration badge */}
-                  <div className="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm flex items-center gap-2">
-                    <svg className="w-4 h-4 text-[hsl(var(--sacred-saffron))]" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-sm font-semibold text-[hsl(var(--foreground))] font-['Lato']">
+                  {/* Duration badge - simplified */}
+                  <div className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-sm">
+                    <span className="text-[10px] font-semibold text-[hsl(var(--foreground))] font-['Lato'] uppercase tracking-wide">
                       {destination.duration}
                     </span>
                   </div>
                 </div>
 
-                {/* Content */}
-                <div className="p-6">
-                  <h3 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-2xl font-bold mb-2">
-                    {destination.title}
-                  </h3>
-                  <p className="text-[hsl(var(--sacred-saffron))] font-['Lato'] text-sm font-semibold mb-2">
-                    {destination.subtitle}
-                  </p>
-                  <p className="text-[hsl(var(--muted-foreground))] font-['Lato'] text-sm mb-6">
+                {/* Content - more compact and clean */}
+                <div className="p-4">
+                  <div className="mb-3">
+                    <h3 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-lg font-bold mb-0.5 leading-tight">
+                      {destination.title}
+                    </h3>
+                    <p className="text-[hsl(var(--sacred-saffron))] font-['Lato'] text-xs font-medium">
+                      {destination.subtitle}
+                    </p>
+                  </div>
+
+                  <p className="text-[hsl(var(--muted-foreground))] font-['Lato'] text-xs leading-relaxed mb-4 line-clamp-2">
                     {destination.description}
                   </p>
 
-                  {/* Price and CTA */}
-                  <div className="flex items-center justify-between pt-4 border-t border-[hsl(var(--border))]">
+                  {/* Price and CTA - cleaner layout */}
+                  <div className="flex items-center justify-between mb-3">
                     <div>
-                      <span className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-3xl font-bold">
+                      <span className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-xl font-bold">
                         {destination.price}
                       </span>
-                      <span className="text-[hsl(var(--muted-foreground))] font-['Lato'] text-sm"> /person</span>
+                      <span className="text-[hsl(var(--muted-foreground))] font-['Lato'] text-[10px]"> /person</span>
                     </div>
-                    <button className={`px-6 py-2.5 rounded-full font-['Lato'] font-bold text-sm transition-all ${
-                      destination.featured
-                        ? "bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] text-white shadow-md hover:shadow-lg"
-                        : "border-2 border-[hsl(var(--sacred-saffron))] text-[hsl(var(--sacred-saffron))] hover:bg-[hsl(var(--sacred-saffron))] hover:text-white"
-                    }`}>
+                    <button 
+                      onClick={() => handleBooking(destination.title, destination.price)}
+                      className="px-4 py-1.5 rounded-lg font-['Lato'] font-semibold text-xs transition-all bg-[hsl(var(--sacred-saffron))] text-white hover:bg-[hsl(var(--sacred-saffron))]/90"
+                    >
                       Book Now
                     </button>
                   </div>
 
-                  {/* Facilities icons */}
-                  <div className="flex items-center gap-4 mt-4 pt-4 border-t border-[hsl(var(--border))]">
-                    <div className="flex items-center gap-1 text-[hsl(var(--muted-foreground))] text-xs font-['Lato']">
-                      <span>🚗</span> Transport
+                  {/* Facilities - minimal icons only */}
+                  <div className="flex items-center justify-center gap-4 pt-3 border-t border-[hsl(var(--border))]">
+                    <div className="flex items-center gap-1 text-[hsl(var(--muted-foreground))] text-[10px] font-['Lato']">
+                      <span className="text-sm">🚗</span>
                     </div>
-                    <div className="flex items-center gap-1 text-[hsl(var(--muted-foreground))] text-xs font-['Lato']">
-                      <span>👤</span> Guide
+                    <div className="flex items-center gap-1 text-[hsl(var(--muted-foreground))] text-[10px] font-['Lato']">
+                      <span className="text-sm">👤</span>
                     </div>
-                    <div className="flex items-center gap-1 text-[hsl(var(--muted-foreground))] text-xs font-['Lato']">
-                      <span>🙏</span> Prasadam
+                    <div className="flex items-center gap-1 text-[hsl(var(--muted-foreground))] text-[10px] font-['Lato']">
+                      <span className="text-sm">🙏</span>
                     </div>
                   </div>
                 </div>
@@ -188,9 +212,19 @@ export default function PopularDestinations() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="hidden lg:flex -left-6 w-14 h-14 border-2 border-[hsl(var(--sacred-saffron))] hover:bg-[hsl(var(--sacred-saffron))] hover:text-white" />
-        <CarouselNext className="hidden lg:flex -right-6 w-14 h-14 bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] border-0 hover:shadow-xl" />
+        <CarouselPrevious className="left-0 sm:-left-4 lg:-left-6 w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 border border-[hsl(var(--border))] bg-white hover:bg-[hsl(var(--sacred-saffron))] hover:border-[hsl(var(--sacred-saffron))] hover:text-white transition-all" />
+        <CarouselNext className="right-0 sm:-right-4 lg:-right-6 w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 border border-[hsl(var(--border))] bg-white hover:bg-[hsl(var(--sacred-saffron))] hover:border-[hsl(var(--sacred-saffron))] hover:text-white transition-all" />
       </Carousel>
+      
+      {/* Mobile swipe indicator - minimal */}
+      <div className="flex sm:hidden justify-center mt-6">
+        <div className="text-[hsl(var(--muted-foreground))] text-[10px] font-['Lato'] flex items-center gap-2 px-3 py-1.5 rounded-full bg-[hsl(var(--background))] border border-[hsl(var(--border))]">
+          <span className="text-xs">←</span>
+          <span className="uppercase tracking-wider">Swipe</span>
+          <span className="text-xs">→</span>
+        </div>
+      </div>
+      </div>
     </section>
   );
 }

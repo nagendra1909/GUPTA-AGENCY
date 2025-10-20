@@ -1,4 +1,8 @@
+import { useToast } from "@/hooks/use-toast";
+
 export default function Footer() {
+  const { toast } = useToast();
+
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -20,31 +24,51 @@ export default function Footer() {
     });
   };
 
+  const handlePhoneClick = () => {
+    toast({
+      title: "📞 Contact Us",
+      description: (
+        <div className="mt-2 space-y-2">
+          <p className="font-semibold text-[hsl(var(--sacred-saffron))]">
+            +91 98765 43210
+          </p>
+          <p className="text-sm">
+            Call us 24/7 for bookings & assistance
+          </p>
+          <p className="text-xs text-[hsl(var(--muted-foreground))]">
+            Our team is ready to help you plan your sacred journey to Tirupati.
+          </p>
+        </div>
+      ),
+      duration: 5000,
+    });
+  };
+
   return (
-    <footer className="w-full px-8 lg:px-24 py-16 bg-gradient-to-b from-[hsl(var(--background))] to-white border-t-2 border-[hsl(var(--temple-gold))/0.3]">
-      <div className="flex flex-col lg:flex-row justify-between mb-12 gap-12">
+    <footer className="w-full px-4 sm:px-8 lg:px-24 py-12 sm:py-16 bg-gradient-to-b from-[hsl(var(--background))] to-white border-t-2 border-[hsl(var(--temple-gold))/0.3]">
+      <div className="flex flex-col lg:flex-row justify-between mb-8 sm:mb-12 gap-8 sm:gap-12">
         <div className="max-w-sm">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] flex items-center justify-center shadow-lg">
-              <span className="text-white text-2xl font-bold">ॐ</span>
+          <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] flex items-center justify-center shadow-lg">
+              <span className="text-white text-xl sm:text-2xl font-bold">ॐ</span>
             </div>
             <div>
-              <span className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-xl font-bold block leading-tight">
+              <span className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-lg sm:text-xl font-bold block leading-tight">
                 Sri Ishanka Travels
               </span>
-              <span className="text-[hsl(var(--sacred-saffron))] text-xs font-['Lato'] tracking-wider">
+              <span className="text-[hsl(var(--sacred-saffron))] text-[10px] sm:text-xs font-['Lato'] tracking-wider">
                 TIRUPATI TEMPLE TOURS
               </span>
             </div>
           </div>
-          <p className="text-[hsl(var(--muted-foreground))] font-['Lato'] text-base leading-relaxed">
+          <p className="text-[hsl(var(--muted-foreground))] font-['Lato'] text-sm sm:text-base leading-relaxed">
             Your trusted spiritual travel partner in Tirupati. We provide blessed journeys with comfortable transportation and devotional care for unforgettable pilgrimage experiences.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-16">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-8 sm:gap-12 lg:gap-16">
           <div>
-            <h3 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] font-bold text-lg mb-6">
+            <h3 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] font-bold text-base sm:text-lg mb-4 sm:mb-6">
               Quick Links
             </h3>
             <ul className="space-y-4 text-[hsl(var(--muted-foreground))] font-['Lato'] text-sm">
@@ -92,7 +116,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] font-bold text-lg mb-6">
+            <h3 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] font-bold text-base sm:text-lg mb-4 sm:mb-6">
               Services
             </h3>
             <ul className="space-y-4 text-[hsl(var(--muted-foreground))] font-['Lato'] text-sm">
@@ -103,14 +127,16 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] font-bold text-lg mb-6">
+          <div className="col-span-2 sm:col-span-1">
+            <h3 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] font-bold text-base sm:text-lg mb-4 sm:mb-6">
               Contact Us
             </h3>
             <ul className="space-y-4 text-[hsl(var(--muted-foreground))] font-['Lato'] text-sm">
               <li className="flex items-center gap-2 hover:text-[hsl(var(--sacred-saffron))] transition-colors">
                 <span>📞</span> 
-                <a href="tel:+919876543210">+91 98765 43210</a>
+                <button onClick={handlePhoneClick} className="hover:underline">
+                  +91 98765 43210
+                </button>
               </li>
               <li className="flex items-center gap-2 hover:text-[hsl(var(--sacred-saffron))] transition-colors">
                 <span>✉️</span> 
@@ -127,11 +153,11 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t-2 border-[hsl(var(--border))] pt-8 flex flex-col lg:flex-row items-center justify-between gap-6">
-        <p className="text-[hsl(var(--muted-foreground))] font-['Lato'] text-sm text-center lg:text-left">
+      <div className="border-t-2 border-[hsl(var(--border))] pt-6 sm:pt-8 flex flex-col lg:flex-row items-center justify-between gap-4 sm:gap-6">
+        <p className="text-[hsl(var(--muted-foreground))] font-['Lato'] text-xs sm:text-sm text-center lg:text-left">
           © 2024 Sri Ishanka Travels. All rights reserved. Made with 🙏 for devotees.
         </p>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 sm:gap-4">
           <a
             href="#"
             className="w-10 h-10 rounded-full border-2 border-[hsl(var(--sacred-saffron))] flex items-center justify-center hover:bg-[hsl(var(--sacred-saffron))] hover:text-white transition-all group"

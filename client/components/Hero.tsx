@@ -1,8 +1,32 @@
+import { useToast } from "@/hooks/use-toast";
+
 export default function Hero() {
+  const { toast } = useToast();
+
+  const handlePhoneClick = () => {
+    toast({
+      title: "📞 Call Us Now",
+      description: (
+        <div className="mt-2 space-y-2">
+          <p className="font-semibold text-[hsl(var(--sacred-saffron))]">
+            +91 98765 43210
+          </p>
+          <p className="text-sm">
+            We're available 24/7 to assist you
+          </p>
+          <p className="text-xs text-[hsl(var(--muted-foreground))]">
+            Talk to our travel experts and book your Tirupati darshan today!
+          </p>
+        </div>
+      ),
+      duration: 5000,
+    });
+  };
+
   return (
-    <section className="w-full px-8 lg:px-24 pt-16 pb-20 relative overflow-hidden bg-gradient-to-br from-[hsl(var(--background))] via-white to-[hsl(var(--sandalwood))/30]">
+    <section className="w-full px-4 sm:px-8 lg:px-24 pt-8 sm:pt-16 pb-12 sm:pb-20 relative overflow-hidden bg-gradient-to-br from-[hsl(var(--background))] via-white to-[hsl(var(--sandalwood))/30]">
       {/* Decorative mandala pattern background */}
-      <div className="absolute top-0 right-0 w-96 h-96 opacity-5">
+      <div className="absolute top-0 right-0 w-48 h-48 sm:w-96 sm:h-96 opacity-5">
         <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
           <circle cx="100" cy="100" r="80" fill="none" stroke="hsl(var(--sacred-saffron))" strokeWidth="2"/>
           <circle cx="100" cy="100" r="60" fill="none" stroke="hsl(var(--kumkum-red))" strokeWidth="2"/>
@@ -10,29 +34,29 @@ export default function Hero() {
         </svg>
       </div>
 
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-12 relative z-10">
-        <div className="flex-1 max-w-2xl">
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12 relative z-10">
+        <div className="flex-1 max-w-2xl w-full">
           {/* Sacred badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[hsl(var(--sacred-saffron))/10] to-[hsl(var(--kumkum-red))/10] border border-[hsl(var(--sacred-saffron))/30] mb-6">
-            <span className="text-2xl">🙏</span>
-            <span className="text-[hsl(var(--sacred-saffron))] font-['Lato'] font-semibold text-sm tracking-wide">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-gradient-to-r from-[hsl(var(--sacred-saffron))/10] to-[hsl(var(--kumkum-red))/10] border border-[hsl(var(--sacred-saffron))/30] mb-4 sm:mb-6">
+            <span className="text-xl sm:text-2xl">🙏</span>
+            <span className="text-[hsl(var(--sacred-saffron))] font-['Lato'] font-semibold text-xs sm:text-sm tracking-wide">
               BLESSED JOURNEYS SINCE 1995
             </span>
           </div>
 
-          <h1 className="font-['Playfair_Display'] text-5xl lg:text-7xl font-bold leading-tight text-[hsl(var(--foreground))] mb-6">
+          <h1 className="font-['Playfair_Display'] text-3xl sm:text-5xl lg:text-7xl font-bold leading-tight text-[hsl(var(--foreground))] mb-4 sm:mb-6">
             Experience Divine{" "}
             <span className="text-gradient">Tirupati Darshan</span>
           </h1>
           
-          <p className="text-[hsl(var(--muted-foreground))] text-lg lg:text-xl leading-relaxed mb-8 font-['Lato']">
+          <p className="text-[hsl(var(--muted-foreground))] text-base sm:text-lg lg:text-xl leading-relaxed mb-6 sm:mb-8 font-['Lato']">
             Embark on a sacred pilgrimage to Lord Venkateswara with Sri Ishanka Travels. 
             We provide blessed journeys with comfortable transportation, expert guidance, 
             and devotional care for your spiritual experience.
           </p>
 
           {/* Stats */}
-          <div className="flex flex-wrap gap-8 mb-10">
+          <div className="flex flex-wrap gap-4 sm:gap-8 mb-6 sm:mb-10 justify-center lg:justify-start">
             <div className="text-center">
               <div className="text-3xl font-bold text-[hsl(var(--sacred-saffron))] font-['Playfair_Display']">
                 50K+
@@ -60,13 +84,13 @@ export default function Hero() {
           </div>
 
           {/* Key Features */}
-          <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border-2 border-[hsl(var(--temple-gold))/30]">
-            <h3 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-2xl font-bold mb-6 flex items-center gap-2">
-              <span className="text-3xl">✨</span>
+          <div className="bg-white/80 backdrop-blur-sm rounded-xl sm:rounded-2xl p-5 sm:p-8 shadow-xl border-2 border-[hsl(var(--temple-gold))/30]">
+            <h3 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-xl sm:text-2xl font-bold mb-4 sm:mb-6 flex items-center gap-2">
+              <span className="text-2xl sm:text-3xl">✨</span>
               Why Choose Sri Ishanka Travels?
             </h3>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[hsl(var(--sacred-saffron))]/20 to-[hsl(var(--kumkum-red))]/20 flex items-center justify-center flex-shrink-0">
                   <span className="text-2xl">�</span>
@@ -124,21 +148,25 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-4">
-              <button className="px-8 py-4 rounded-xl bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] text-white font-['Lato'] font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
+              <button className="px-6 sm:px-8 py-3 sm:py-4 rounded-xl bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] text-white font-['Lato'] font-bold text-base sm:text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2 w-full sm:w-auto">
                 <span>Book Your Darshan Now</span>
                 <span className="text-xl">→</span>
               </button>
-              <button className="px-8 py-4 rounded-xl border-2 border-[hsl(var(--sacred-saffron))] text-[hsl(var(--sacred-saffron))] font-['Lato'] font-bold text-lg hover:bg-[hsl(var(--sacred-saffron))] hover:text-white transition-all flex items-center justify-center gap-2">
+              <button 
+                onClick={handlePhoneClick}
+                className="px-6 sm:px-8 py-3 sm:py-4 rounded-xl border-2 border-[hsl(var(--sacred-saffron))] text-[hsl(var(--sacred-saffron))] font-['Lato'] font-bold text-base sm:text-lg hover:bg-[hsl(var(--sacred-saffron))] hover:text-white transition-all flex items-center justify-center gap-2 w-full sm:w-auto"
+              >
                 <span>📞</span>
-                <span>Call: +91 98765 43210</span>
+                <span className="hidden sm:inline">Call: +91 98765 43210</span>
+                <span className="sm:hidden">+91 98765 43210</span>
               </button>
             </div>
           </div>
         </div>
 
         {/* Hero image section */}
-        <div className="flex-1 relative w-full max-w-lg">
+        <div className="flex-1 relative w-full max-w-lg lg:block hidden">
           <div className="relative">
             {/* Decorative gold circle */}
             <div className="absolute -top-4 -right-4 w-full h-full rounded-[3rem] bg-gradient-to-br from-[hsl(var(--temple-gold))] to-[hsl(var(--sacred-saffron))] opacity-20 blur-2xl"></div>
@@ -148,7 +176,7 @@ export default function Hero() {
               <img
                 src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&h=700&fit=crop"
                 alt="Tirupati Temple"
-                className="w-full h-[500px] object-cover"
+                className="w-full h-[400px] lg:h-[500px] object-cover"
               />
               
               {/* Overlay gradient */}

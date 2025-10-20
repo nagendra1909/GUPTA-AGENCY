@@ -27,19 +27,19 @@ const vehicles = [
 
 export default function VehicleFleet() {
   return (
-    <section className="w-full px-[135px] py-16 bg-[#FAF8ED]">
-      <div className="text-center mb-12">
-        <h2 className="text-[#2D3134] font-['Inter'] text-[56px] font-semibold leading-[66px] mb-4">
+    <section className="w-full px-4 sm:px-8 lg:px-24 py-12 sm:py-16 bg-[#FAF8ED]">
+      <div className="text-center mb-8 sm:mb-12">
+        <h2 className="text-[#2D3134] font-['Inter'] text-3xl sm:text-4xl lg:text-[56px] font-semibold leading-tight sm:leading-[66px] mb-3 sm:mb-4">
           Our Vehicle Fleet
         </h2>
-        <p className="text-[#5B5F62] text-base max-w-2xl mx-auto">
+        <p className="text-[#5B5F62] text-sm sm:text-base max-w-2xl mx-auto px-4">
           Choose from our wide range of well-maintained vehicles for your
           journey. All vehicles come with experienced drivers and flexible
           pricing.
         </p>
       </div>
 
-      <div className="grid grid-cols-3 gap-8 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-6 sm:mb-8">
         {vehicles.map((vehicle, index) => (
           <div
             key={index}
@@ -101,10 +101,10 @@ export default function VehicleFleet() {
         ))}
       </div>
 
-      <div className="bg-white rounded-2xl p-8 shadow-lg">
-        <div className="grid grid-cols-2 gap-8">
+      <div className="bg-white rounded-xl sm:rounded-2xl p-5 sm:p-8 shadow-lg">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           <div>
-            <h3 className="text-[#2D3134] text-2xl font-bold mb-4">
+            <h3 className="text-[#2D3134] text-xl sm:text-2xl font-bold mb-3 sm:mb-4">
               Special Packages
             </h3>
             <div className="space-y-4">
@@ -129,7 +129,7 @@ export default function VehicleFleet() {
             </div>
           </div>
           <div>
-            <h3 className="text-[#2D3134] text-2xl font-bold mb-4">
+            <h3 className="text-[#2D3134] text-xl sm:text-2xl font-bold mb-3 sm:mb-4">
               Why Choose Us?
             </h3>
             <ul className="space-y-3">

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 
 export default function Header() {
   const [activeSection, setActiveSection] = useState("home");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -14,6 +15,9 @@ export default function Header() {
         top: offsetPosition,
         behavior: "smooth"
       });
+      
+      // Close mobile menu after navigation
+      setIsMobileMenuOpen(false);
     }
   };
 
@@ -41,21 +45,21 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="w-full h-[90px] flex items-center justify-between px-8 lg:px-24 relative border-b-2 border-[hsl(var(--temple-gold))/0.3] bg-white/80 backdrop-blur-sm sticky top-0 z-50">
-      <div className="flex items-center gap-3">
+    <header className="w-full h-[90px] flex items-center justify-between px-4 sm:px-8 lg:px-24 relative border-b-2 border-[hsl(var(--temple-gold))/0.3] bg-white/80 backdrop-blur-sm sticky top-0 z-50">
+      <div className="flex items-center gap-2 sm:gap-3">
         {/* Om symbol or Gopuram icon */}
-        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] flex items-center justify-center shadow-lg">
-          <span className="text-white text-2xl font-bold">ॐ</span>
+        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] flex items-center justify-center shadow-lg">
+          <span className="text-white text-xl sm:text-2xl font-bold">ॐ</span>
         </div>
         <div>
           <button 
             onClick={() => scrollToSection('home')}
-            className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-2xl font-bold block leading-tight hover:text-[hsl(var(--sacred-saffron))] transition-colors cursor-pointer"
+            className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-lg sm:text-2xl font-bold block leading-tight hover:text-[hsl(var(--sacred-saffron))] transition-colors cursor-pointer"
           >
-            Sri Ishanka Travels
+            Sri Ishanka
           </button>
-          <span className="text-[hsl(var(--sacred-saffron))] text-xs font-['Lato'] tracking-wider">
-            TIRUPATI TEMPLE TOURS
+          <span className="text-[hsl(var(--sacred-saffron))] text-[10px] sm:text-xs font-['Lato'] tracking-wider">
+            TIRUPATI TOURS
           </span>
         </div>
       </div>
@@ -132,28 +136,80 @@ export default function Header() {
         </button>
       </nav>
 
+      {/* Mobile Menu Button */}
       <button 
-        onClick={() => scrollToSection('contact')}
-        className="px-8 py-3 rounded-full bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] text-white font-['Lato'] font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all flex items-center gap-2"
+        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        className="lg:hidden p-2 rounded-lg hover:bg-[hsl(var(--sacred-saffron))/10] transition-colors"
+        aria-label="Toggle menu"
       >
-        <span>Book Darshan</span>
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="animate-pulse"
-        >
-          <path
-            d="M9 18l6-6-6-6"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        {isMobileMenuOpen ? (
+          <svg className="w-6 h-6 text-[hsl(var(--sacred-saffron))]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        ) : (
+          <svg className="w-6 h-6 text-[hsl(var(--sacred-saffron))]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        )}
       </button>
+
+      {/* Mobile Menu */}
+      {isMobileMenuOpen && (
+        <div className="lg:hidden absolute top-[90px] left-0 right-0 bg-white/95 backdrop-blur-md shadow-2xl border-b-2 border-[hsl(var(--temple-gold))/0.3]">
+          <nav className="flex flex-col p-4 space-y-1">
+            <button
+              onClick={() => scrollToSection('home')}
+              className={`text-left px-4 py-3 rounded-lg font-['Lato'] font-medium transition-all ${
+                activeSection === 'home' 
+                  ? 'bg-[hsl(var(--sacred-saffron))/10] text-[hsl(var(--sacred-saffron))]' 
+                  : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--sacred-saffron))/5]'
+              }`}
+            >
+              Home
+            </button>
+            <button 
+              onClick={() => scrollToSection('about')}
+              className={`text-left px-4 py-3 rounded-lg font-['Lato'] font-medium transition-all ${
+                activeSection === 'about' 
+                  ? 'bg-[hsl(var(--sacred-saffron))/10] text-[hsl(var(--sacred-saffron))]' 
+                  : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--sacred-saffron))/5]'
+              }`}
+            >
+              About Us
+            </button>
+            <button
+              onClick={() => scrollToSection('destinations')}
+              className={`text-left px-4 py-3 rounded-lg font-['Lato'] font-medium transition-all ${
+                activeSection === 'destinations' 
+                  ? 'bg-[hsl(var(--sacred-saffron))/10] text-[hsl(var(--sacred-saffron))]' 
+                  : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--sacred-saffron))/5]'
+              }`}
+            >
+              Destinations
+            </button>
+            <button 
+              onClick={() => scrollToSection('packages')}
+              className={`text-left px-4 py-3 rounded-lg font-['Lato'] font-medium transition-all ${
+                activeSection === 'packages' 
+                  ? 'bg-[hsl(var(--sacred-saffron))/10] text-[hsl(var(--sacred-saffron))]' 
+                  : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--sacred-saffron))/5]'
+              }`}
+            >
+              Darshan Packages
+            </button>
+            <button 
+              onClick={() => scrollToSection('fleet')}
+              className={`text-left px-4 py-3 rounded-lg font-['Lato'] font-medium transition-all ${
+                activeSection === 'fleet' 
+                  ? 'bg-[hsl(var(--sacred-saffron))/10] text-[hsl(var(--sacred-saffron))]' 
+                  : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--sacred-saffron))/5]'
+              }`}
+            >
+              Our Fleet
+            </button>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
