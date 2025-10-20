@@ -1,79 +1,140 @@
 export default function Footer() {
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      const headerOffset = 90;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+      });
+    }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  };
+
   return (
-    <footer className="w-full px-[135px] py-16 bg-[#FAF8ED]">
-      <div className="flex justify-between mb-12">
-        <div className="w-[280px]">
-          <div className="flex items-center gap-2 mb-6">
-            <svg
-              width="42"
-              height="35"
-              viewBox="0 0 42 35"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                fillRule="evenodd"
-                clipRule="evenodd"
-                d="M28.1572 0C29.2814 0 30.1929 0.922835 30.1929 2.06121V8.57029H36.7236C36.6938 12.6505 36.7047 17.9222 36.7147 22.7125C36.7189 24.7452 36.723 26.6914 36.7236 28.423C38.7825 29.6357 40.6822 31.2675 42 33.8299L41.0341 33.0961C38.7889 31.3908 35.1337 29.923 31.8145 29.3936C29.8939 29.0874 26.1886 29.3825 24.227 29.998L23.7966 30.133L24.3857 30.4795C25.2189 30.9696 25.9985 31.7461 26.2306 32.3172C26.4505 32.8582 26.5103 32.8725 27.7472 32.6793C29.1857 32.4548 33.9731 32.563 33.4062 32.8071C33.2934 32.8557 32.6616 32.9333 32.002 32.9796C29.8292 33.1321 27.0674 33.6453 25.4811 34.1914C25.3102 34.2502 25.1737 34.0837 24.9178 33.5043C24.1169 31.6912 22.2598 30.1182 20.1391 29.4571L19.561 29.2768L20.2355 29.3457C20.9479 29.4183 22.368 29.6842 22.8384 29.8328C23.0786 29.9088 23.1026 29.8801 23.0083 29.629C22.4981 28.2695 21.0224 26.714 19.4437 25.8716C18.0327 25.1187 16.7953 24.8538 15.0185 24.9246C13.6444 24.9793 11.9914 25.3011 11.9914 25.514C11.9914 25.5666 12.089 25.9553 12.2081 26.3778C12.591 27.7344 12.7668 29.1762 12.6133 29.7019C12.527 29.9976 12.4652 30.0803 12.4561 29.9126C12.4271 29.3816 11.6795 27.8683 10.9765 26.918C8.92324 24.1423 5.66458 22.7038 1.43027 22.7038H0C0.00256729 18.8605 0.00595093 12.4136 0.00359726 8.57029H6.35003V2.06121C6.35003 0.922834 7.26145 0 8.38575 0H28.1572ZM9.13575 8.57029V2.8206H27.4072V8.57029H9.13575ZM17.9469 12.6674C17.6392 12.8372 17.3875 13.0303 17.3875 13.0967C17.3875 13.163 17.8291 13.5924 18.3689 14.0508C19.7437 15.2187 21.4592 16.9793 21.4051 17.1671C21.3801 17.2537 20.5901 17.7731 19.6497 18.3215L17.9397 19.3185L16.4655 19.166C15.0981 19.0245 14.9693 19.0295 14.6905 19.2344C14.2459 19.5611 14.3123 19.7087 15.1318 20.2161C15.7813 20.6184 15.8794 20.7376 15.9187 21.1725C15.9581 21.6098 16.0117 21.6738 16.3653 21.707C16.715 21.7398 16.7876 21.8231 16.9273 22.3519C17.0155 22.6859 17.0877 23.0677 17.0877 23.2005C17.0877 23.5202 17.4439 23.6167 17.9703 23.4396C18.3323 23.3179 18.464 23.1338 18.8295 22.2391L19.2612 21.1825L21.2098 20.3661C22.2815 19.917 23.1999 19.5473 23.2507 19.5445C23.4127 19.5355 24.2953 21.2518 24.9692 22.8863C25.3667 23.8504 25.707 24.4833 25.8403 24.5061C25.9603 24.5268 26.3361 24.4287 26.6753 24.2883L27.2918 24.0328L27.1905 23.1251C27.0923 22.245 27.1011 22.2099 27.4846 21.965C28.0005 21.6356 27.9833 21.4483 27.4036 21.08L26.9273 20.7773L27.4036 20.4517C28.0128 20.0356 28.0036 19.8501 27.3572 19.5101C26.8628 19.2501 26.8343 19.198 26.8325 18.5515L26.8307 17.8679L28.5704 17.0342C30.4223 16.1467 31.3121 15.471 31.8067 14.5766C31.965 14.2902 32.0528 13.9492 32.0017 13.8186C31.8673 13.4746 30.949 13.3047 30.0077 13.4496C28.9345 13.6149 28.3767 13.8248 26.7793 14.6651C26.0093 15.07 25.3039 15.4014 25.2118 15.4014C25.1197 15.4014 24.7447 15.2545 24.3784 15.0749C23.8314 14.8066 23.6966 14.6677 23.6236 14.2971C23.5232 13.787 23.2563 13.6502 22.6976 13.8226C22.1352 13.9963 22.0342 13.9715 22.0342 13.6599C22.0342 13.5054 21.9442 13.2791 21.8344 13.157C21.658 12.9611 21.5698 12.9523 21.0843 13.0824C20.5666 13.2212 20.4838 13.2045 19.6729 12.7975C19.1991 12.5598 18.7428 12.3639 18.6589 12.3621C18.575 12.3602 18.2546 12.4976 17.9469 12.6674Z"
-                fill="#2D3134"
-              />
-              <path
-                d="M8.63321 30.4902C12.1233 30.8062 14.5754 32.1608 15.6375 34.3596C16.0338 35.1801 15.946 35.1991 15.0267 34.4915C12.7227 32.7183 10.1239 31.6072 6.52032 30.8549C3.36597 30.1965 7.70444 30.4061 8.63321 30.4902Z"
-                fill="#2D3134"
-              />
-            </svg>
-            <span className="text-[#2D3134] font-['Sen'] text-xl font-bold">
-              Ishanka Travels
-            </span>
+    <footer className="w-full px-8 lg:px-24 py-16 bg-gradient-to-b from-[hsl(var(--background))] to-white border-t-2 border-[hsl(var(--temple-gold))/0.3]">
+      <div className="flex flex-col lg:flex-row justify-between mb-12 gap-12">
+        <div className="max-w-sm">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] flex items-center justify-center shadow-lg">
+              <span className="text-white text-2xl font-bold">ॐ</span>
+            </div>
+            <div>
+              <span className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-xl font-bold block leading-tight">
+                Sri Ishanka Travels
+              </span>
+              <span className="text-[hsl(var(--sacred-saffron))] text-xs font-['Lato'] tracking-wider">
+                TIRUPATI TEMPLE TOURS
+              </span>
+            </div>
           </div>
-          <p className="text-[#5B5F62] text-base leading-[26px]">
-            Your trusted travel partner in Tirupati for comfortable journeys and
-            memorable experiences.
+          <p className="text-[hsl(var(--muted-foreground))] font-['Lato'] text-base leading-relaxed">
+            Your trusted spiritual travel partner in Tirupati. We provide blessed journeys with comfortable transportation and devotional care for unforgettable pilgrimage experiences.
           </p>
         </div>
 
-        <div className="flex gap-24">
+        <div className="flex flex-wrap gap-16">
           <div>
-            <h3 className="text-[#2D3134] font-medium text-lg mb-6">
+            <h3 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] font-bold text-lg mb-6">
+              Quick Links
+            </h3>
+            <ul className="space-y-4 text-[hsl(var(--muted-foreground))] font-['Lato'] text-sm">
+              <li>
+                <button 
+                  onClick={scrollToTop}
+                  className="hover:text-[hsl(var(--sacred-saffron))] transition-colors cursor-pointer"
+                >
+                  Home
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection('about')}
+                  className="hover:text-[hsl(var(--sacred-saffron))] transition-colors cursor-pointer"
+                >
+                  About Us
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection('destinations')}
+                  className="hover:text-[hsl(var(--sacred-saffron))] transition-colors cursor-pointer"
+                >
+                  Destinations
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection('packages')}
+                  className="hover:text-[hsl(var(--sacred-saffron))] transition-colors cursor-pointer"
+                >
+                  Darshan Packages
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection('fleet')}
+                  className="hover:text-[hsl(var(--sacred-saffron))] transition-colors cursor-pointer"
+                >
+                  Our Fleet
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] font-bold text-lg mb-6">
               Services
             </h3>
-            <ul className="space-y-4 text-[#676A6C] text-sm">
-              <li>Temple Tours</li>
-              <li>Outstation Trips</li>
-              <li>Airport Pickup</li>
-              <li>Wedding Events</li>
+            <ul className="space-y-4 text-[hsl(var(--muted-foreground))] font-['Lato'] text-sm">
+              <li className="hover:text-[hsl(var(--sacred-saffron))] transition-colors cursor-pointer">Temple Tours</li>
+              <li className="hover:text-[hsl(var(--sacred-saffron))] transition-colors cursor-pointer">Outstation Trips</li>
+              <li className="hover:text-[hsl(var(--sacred-saffron))] transition-colors cursor-pointer">Airport Pickup</li>
+              <li className="hover:text-[hsl(var(--sacred-saffron))] transition-colors cursor-pointer">Wedding Events</li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-[#2D3134] font-medium text-lg mb-6">Company</h3>
-            <ul className="space-y-4 text-[#676A6C] text-sm">
-              <li>About Us</li>
-              <li>Our Fleet</li>
-              <li>Testimonials</li>
-              <li>Contact</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-[#2D3134] font-medium text-lg mb-6">Contact</h3>
-            <ul className="space-y-4 text-[#676A6C] text-sm">
-              <li>+91 98765 43210</li>
-              <li>info@ishankatravels.com</li>
-              <li>Tirupati, Andhra Pradesh</li>
+            <h3 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] font-bold text-lg mb-6">
+              Contact Us
+            </h3>
+            <ul className="space-y-4 text-[hsl(var(--muted-foreground))] font-['Lato'] text-sm">
+              <li className="flex items-center gap-2 hover:text-[hsl(var(--sacred-saffron))] transition-colors">
+                <span>📞</span> 
+                <a href="tel:+919876543210">+91 98765 43210</a>
+              </li>
+              <li className="flex items-center gap-2 hover:text-[hsl(var(--sacred-saffron))] transition-colors">
+                <span>✉️</span> 
+                <a href="mailto:info@ishankatravels.com">info@ishankatravels.com</a>
+              </li>
+              <li className="flex items-center gap-2">
+                <span>📍</span> Tirupati, Andhra Pradesh
+              </li>
+              <li className="flex items-center gap-2">
+                <span>⏰</span> 24/7 Available
+              </li>
             </ul>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-[#EAEAEB] pt-8 flex items-center justify-between">
-        <p className="text-[#676A6C] text-sm">
-          © 2024 Ishanka Travels. All rights reserved.
+      <div className="border-t-2 border-[hsl(var(--border))] pt-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <p className="text-[hsl(var(--muted-foreground))] font-['Lato'] text-sm text-center lg:text-left">
+          © 2024 Sri Ishanka Travels. All rights reserved. Made with 🙏 for devotees.
         </p>
         <div className="flex items-center gap-4">
           <a
             href="#"
-            className="w-8 h-8 rounded-full border border-[#F66F4D] flex items-center justify-center hover:bg-[#F66F4D] hover:text-white transition-colors"
+            className="w-10 h-10 rounded-full border-2 border-[hsl(var(--sacred-saffron))] flex items-center justify-center hover:bg-[hsl(var(--sacred-saffron))] hover:text-white transition-all group"
           >
             <svg
               width="16"
@@ -84,13 +145,13 @@ export default function Footer() {
             >
               <path
                 d="M8.89464 16V8.70175H11.1636L11.4284 5.85965H8.89455V4.04105C8.89455 3.21852 9.11975 2.66004 10.2594 2.66004L11.5204 2.65945V0.111403C11.2844 0.0780029 10.4706 0 9.51613 0C7.52226 0 6.15476 1.15868 6.15476 3.28538V5.85965H4V8.70175H6.15476V16H8.89464Z"
-                fill="currentColor"
+                className="fill-[hsl(var(--sacred-saffron))] group-hover:fill-white"
               />
             </svg>
           </a>
           <a
             href="#"
-            className="w-8 h-8 rounded-full border border-[#5B5F62] flex items-center justify-center hover:bg-[#5B5F62] hover:text-white transition-colors"
+            className="w-10 h-10 rounded-full border-2 border-[hsl(var(--sacred-saffron))] flex items-center justify-center hover:bg-[hsl(var(--sacred-saffron))] hover:text-white transition-all group"
           >
             <svg
               width="16"
@@ -103,13 +164,13 @@ export default function Footer() {
                 fillRule="evenodd"
                 clipRule="evenodd"
                 d="M4.07 2.315C4.45122 2.16667 4.88771 2.06538 5.52647 2.03631C6.16661 2.00683 6.37118 2 8.00068 2C9.63018 2 9.83475 2.00724 10.4745 2.03631C11.1128 2.06491 11.549 2.16667 11.9309 2.315C12.325 2.46824 12.6599 2.67317 12.9933 3.00711C13.3268 3.34104 13.5319 3.67539 13.6855 4.06996C13.8338 4.45113 13.9351 4.88754 13.9641 5.52631C13.9932 6.16613 14 6.37063 14 8C14 9.62937 13.9932 9.83345 13.9641 10.4737C13.9355 11.1124 13.8338 11.5487 13.6855 11.9301C13.5319 12.3245 13.3273 12.6595 12.9933 12.9929C12.6594 13.3263 12.325 13.5314 11.9305 13.685C11.549 13.8333 11.1128 13.9346 10.474 13.9637C9.83432 13.9932 9.62975 14 8.00025 14C6.37075 14 6.16661 13.9927 5.52647 13.9637C4.88771 13.9346 4.45192 13.8333 4.07 13.685C3.67534 13.5314 3.34104 13.3262 3.00711 12.9929C2.67317 12.6597 2.46824 12.3245 2.315 11.9301C2.16667 11.5487 2.06538 11.1125 2.03631 10.4737C2.00683 9.83388 2 9.62937 2 8C2 6.37063 2.00683 6.16613 2.03631 5.52631C2.06538 4.88761 2.16667 4.45142 2.315 4.06996C2.46824 3.67517 2.67317 3.34047 3.00711 3.00711C3.34111 2.67374 3.67534 2.46824 4.07 2.315ZM7.99968 5.33333C6.89526 5.33333 6 6.22903 6 7.33333C6 8.43763 6.89526 9.33333 7.99968 9.33333C9.10431 9.33333 10 8.43742 10 7.33333C10 6.22924 9.10431 5.33333 7.99968 5.33333ZM4.66667 7.33333C4.66667 5.49279 6.15856 4 7.99968 4C9.84052 4 11.3333 5.49258 11.3333 7.33333C11.3333 9.17408 9.84052 10.6667 7.99968 10.6667C6.15856 10.6667 4.66667 9.17387 4.66667 7.33333ZM12 4C12.3682 4 12.6667 3.70152 12.6667 3.33333C12.6667 2.96515 12.3682 2.66667 12 2.66667C11.6318 2.66667 11.3333 2.96515 11.3333 3.33333C11.3333 3.70152 11.6318 4 12 4Z"
-                fill="currentColor"
+                className="fill-[hsl(var(--sacred-saffron))] group-hover:fill-white"
               />
             </svg>
           </a>
           <a
             href="#"
-            className="w-8 h-8 rounded-full border border-[#5B5F62] flex items-center justify-center hover:bg-[#5B5F62] hover:text-white transition-colors"
+            className="w-10 h-10 rounded-full border-2 border-[hsl(var(--sacred-saffron))] flex items-center justify-center hover:bg-[hsl(var(--sacred-saffron))] hover:text-white transition-all group"
           >
             <svg
               width="16"
@@ -120,7 +181,7 @@ export default function Footer() {
             >
               <path
                 d="M16 3.03937C15.405 3.3 14.771 3.473 14.11 3.557C14.79 3.151 15.309 2.513 15.553 1.744C14.919 2.122 14.219 2.389 13.473 2.538C12.871 1.897 12.013 1.5 11.077 1.5C9.261 1.5 7.799 2.974 7.799 4.781C7.799 5.041 7.821 5.291 7.875 5.529C5.148 5.396 2.735 4.089 1.114 2.098C0.831 2.589 0.665 3.151 0.665 3.756C0.665 4.892 1.25 5.899 2.122 6.482C1.595 6.472 1.078 6.319 0.64 6.078C0.64 6.088 0.64 6.101 0.64 6.114C0.64 7.708 1.777 9.032 3.268 9.337C3.001 9.41 2.71 9.445 2.408 9.445C2.198 9.445 1.986 9.433 1.787 9.389C2.212 10.688 3.418 11.643 4.852 11.674C3.736 12.547 2.319 13.073 0.785 13.073C0.516 13.073 0.258 13.061 0 13.028C1.453 13.965 3.175 14.5 5.032 14.5C11.068 14.5 14.368 9.5 14.368 5.166C14.368 5.021 14.363 4.881 14.356 4.742C15.007 4.28 15.554 3.703 16 3.03937Z"
-                fill="currentColor"
+                className="fill-[hsl(var(--sacred-saffron))] group-hover:fill-white"
               />
             </svg>
           </a>

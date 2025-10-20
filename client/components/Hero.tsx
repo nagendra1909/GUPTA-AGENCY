@@ -1,117 +1,192 @@
 export default function Hero() {
   return (
-    <section className="w-full px-[135px] pt-[76px] pb-[100px] relative">
-      <div className="flex items-start justify-between">
-        <div className="w-[577px] relative">
-          <h1 className="font-['Sen'] text-[84px] font-bold leading-[86px] text-[#2D3134] mb-6">
-            Discover Tirupati & Beyond
+    <section className="w-full px-8 lg:px-24 pt-16 pb-20 relative overflow-hidden bg-gradient-to-br from-[hsl(var(--background))] via-white to-[hsl(var(--sandalwood))/30]">
+      {/* Decorative mandala pattern background */}
+      <div className="absolute top-0 right-0 w-96 h-96 opacity-5">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="hsl(var(--sacred-saffron))" strokeWidth="2"/>
+          <circle cx="100" cy="100" r="60" fill="none" stroke="hsl(var(--kumkum-red))" strokeWidth="2"/>
+          <circle cx="100" cy="100" r="40" fill="none" stroke="hsl(var(--temple-gold))" strokeWidth="2"/>
+        </svg>
+      </div>
+
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-12 relative z-10">
+        <div className="flex-1 max-w-2xl">
+          {/* Sacred badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[hsl(var(--sacred-saffron))/10] to-[hsl(var(--kumkum-red))/10] border border-[hsl(var(--sacred-saffron))/30] mb-6">
+            <span className="text-2xl">🙏</span>
+            <span className="text-[hsl(var(--sacred-saffron))] font-['Lato'] font-semibold text-sm tracking-wide">
+              BLESSED JOURNEYS SINCE 1995
+            </span>
+          </div>
+
+          <h1 className="font-['Playfair_Display'] text-5xl lg:text-7xl font-bold leading-tight text-[hsl(var(--foreground))] mb-6">
+            Experience Divine{" "}
+            <span className="text-gradient">Tirupati Darshan</span>
           </h1>
-          <p className="text-[#5B5F62] text-lg leading-7 mb-12">
-            Experience divine journeys with Ishanka Travels. From temple visits
-            to scenic tours, we provide comfortable cars and tempos at the best
-            prices in Tirupati.
+          
+          <p className="text-[hsl(var(--muted-foreground))] text-lg lg:text-xl leading-relaxed mb-8 font-['Lato']">
+            Embark on a sacred pilgrimage to Lord Venkateswara with Sri Ishanka Travels. 
+            We provide blessed journeys with comfortable transportation, expert guidance, 
+            and devotional care for your spiritual experience.
           </p>
 
-          <div className="w-[500px] h-[76px] rounded-[38px] bg-white shadow-[0_28px_56px_-6px_rgba(246,111,77,0.05)] flex items-center justify-between px-7 relative">
-            <div className="flex-1">
-              <div className="text-[#2D3134] text-lg font-medium mb-2">
-                Where
+          {/* Stats */}
+          <div className="flex flex-wrap gap-8 mb-10">
+            <div className="text-center">
+              <div className="text-3xl font-bold text-[hsl(var(--sacred-saffron))] font-['Playfair_Display']">
+                50K+
               </div>
-              <div className="text-[#9498A4] text-xs">
-                Tirupati, Andhra Pradesh
+              <div className="text-sm text-[hsl(var(--muted-foreground))] font-['Lato']">
+                Pilgrims Served
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-[hsl(var(--sacred-saffron))] font-['Playfair_Display']">
+                28+
+              </div>
+              <div className="text-sm text-[hsl(var(--muted-foreground))] font-['Lato']">
+                Years Experience
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-[hsl(var(--sacred-saffron))] font-['Playfair_Display']">
+                100%
+              </div>
+              <div className="text-sm text-[hsl(var(--muted-foreground))] font-['Lato']">
+                Devotee Satisfaction
+              </div>
+            </div>
+          </div>
+
+          {/* Key Features */}
+          <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border-2 border-[hsl(var(--temple-gold))/30]">
+            <h3 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-2xl font-bold mb-6 flex items-center gap-2">
+              <span className="text-3xl">✨</span>
+              Why Choose Sri Ishanka Travels?
+            </h3>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[hsl(var(--sacred-saffron))]/20 to-[hsl(var(--kumkum-red))]/20 flex items-center justify-center flex-shrink-0">
+                  <span className="text-2xl">�</span>
+                </div>
+                <div>
+                  <h4 className="font-['Lato'] font-bold text-[hsl(var(--foreground))] mb-1">
+                    Premium Fleet
+                  </h4>
+                  <p className="text-sm text-[hsl(var(--muted-foreground))] font-['Lato']">
+                    Well-maintained AC vehicles with experienced drivers
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[hsl(var(--sacred-saffron))]/20 to-[hsl(var(--kumkum-red))]/20 flex items-center justify-center flex-shrink-0">
+                  <span className="text-2xl">🙏</span>
+                </div>
+                <div>
+                  <h4 className="font-['Lato'] font-bold text-[hsl(var(--foreground))] mb-1">
+                    Expert Guidance
+                  </h4>
+                  <p className="text-sm text-[hsl(var(--muted-foreground))] font-['Lato']">
+                    Knowledgeable guides for complete temple assistance
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[hsl(var(--sacred-saffron))]/20 to-[hsl(var(--kumkum-red))]/20 flex items-center justify-center flex-shrink-0">
+                  <span className="text-2xl">💰</span>
+                </div>
+                <div>
+                  <h4 className="font-['Lato'] font-bold text-[hsl(var(--foreground))] mb-1">
+                    Best Prices
+                  </h4>
+                  <p className="text-sm text-[hsl(var(--muted-foreground))] font-['Lato']">
+                    Transparent pricing with no hidden charges
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[hsl(var(--sacred-saffron))]/20 to-[hsl(var(--kumkum-red))]/20 flex items-center justify-center flex-shrink-0">
+                  <span className="text-2xl">⏰</span>
+                </div>
+                <div>
+                  <h4 className="font-['Lato'] font-bold text-[hsl(var(--foreground))] mb-1">
+                    24/7 Support
+                  </h4>
+                  <p className="text-sm text-[hsl(var(--muted-foreground))] font-['Lato']">
+                    Round-the-clock assistance for your journey
+                  </p>
+                </div>
               </div>
             </div>
 
-            <div className="w-px h-10 bg-[#EAEAEB]"></div>
-
-            <div className="flex-1 px-8">
-              <div className="text-[#2D3134] text-lg font-medium mb-2">
-                Date
-              </div>
-              <div className="text-[#9498A4] text-xs flex items-center gap-2">
-                Select your date
-                <svg
-                  width="13"
-                  height="13"
-                  viewBox="0 0 13 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M3.13101 0.118969C3.05483 0.0427971 2.95149 0 2.84375 0C2.73601 0 2.63267 0.0427971 2.55649 0.118969C2.4803 0.19519 2.4375 0.298489 2.4375 0.40625V0.8125H1.625C1.19402 0.8125 0.7807 0.983688 0.47595 1.28848C0.171207 1.59321 0 2.0065 0 2.4375V11.375C0 11.806 0.171207 12.2193 0.47595 12.524C0.7807 12.8288 1.19402 13 1.625 13H11.375C11.806 13 12.2193 12.8288 12.524 12.524C12.8288 12.2193 13 11.806 13 11.375V2.4375C13 2.0065 12.8288 1.59321 12.524 1.28848C12.2193 0.983688 11.806 0.8125 11.375 0.8125H10.5625V0.40625C10.5625 0.298489 10.5197 0.19519 10.4435 0.118969C10.3673 0.0427971 10.264 0 10.1562 0C10.0485 0 9.94517 0.0427971 9.86899 0.118969C9.7928 0.19519 9.75 0.298489 9.75 0.40625V0.8125H3.25V0.40625C3.25 0.298489 3.2072 0.19519 3.13101 0.118969ZM0.8125 11.375V3.25H12.1875V11.375C12.1875 11.5905 12.1019 11.7972 11.9495 11.9495C11.7971 12.1019 11.5905 12.1875 11.375 12.1875H1.625C1.40951 12.1875 1.20285 12.1019 1.05048 11.9495C0.8981 11.7972 0.8125 11.5905 0.8125 11.375Z"
-                    fill="#F66F4D"
-                  />
-                </svg>
-              </div>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <button className="px-8 py-4 rounded-xl bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] text-white font-['Lato'] font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                <span>Book Your Darshan Now</span>
+                <span className="text-xl">→</span>
+              </button>
+              <button className="px-8 py-4 rounded-xl border-2 border-[hsl(var(--sacred-saffron))] text-[hsl(var(--sacred-saffron))] font-['Lato'] font-bold text-lg hover:bg-[hsl(var(--sacred-saffron))] hover:text-white transition-all flex items-center justify-center gap-2">
+                <span>📞</span>
+                <span>Call: +91 98765 43210</span>
+              </button>
             </div>
-
-            <button className="w-[54px] h-[54px] rounded-full bg-[#F66F4D] flex items-center justify-center hover:bg-[#e55a3a] transition-colors">
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M10.692 19.839C15.7428 19.839 19.8372 15.7446 19.8372 10.6939C19.8372 5.64312 15.7428 1.54874 10.692 1.54874C5.64128 1.54874 1.54688 5.64312 1.54688 10.6939C1.54688 15.7446 5.64128 19.839 10.692 19.839Z"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M17.1593 17.1609L22.4504 22.452"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
           </div>
         </div>
 
-        <div className="relative w-[534px] h-[555px]">
-          <div className="absolute right-0 top-0 w-[469px] h-[555px]">
-            <div className="absolute inset-0 rounded-full bg-[#FFD482]"></div>
-            <img
-              src="https://api.builder.io/api/v1/image/assets/TEMP/78d2406e4784bdd1b5c08565713a934bb539c0b8?width=814"
-              alt="Happy traveler"
-              className="absolute inset-0 w-full h-full object-cover rounded-full"
-            />
-          </div>
-
-          <div className="absolute left-0 bottom-[186px] w-[149px] h-[160px] z-10">
-            <div className="w-[133px] h-[146px] rounded-[10px] bg-white shadow-[0_14px_24px_-10px_rgba(226,154,53,0.20)]">
+        {/* Hero image section */}
+        <div className="flex-1 relative w-full max-w-lg">
+          <div className="relative">
+            {/* Decorative gold circle */}
+            <div className="absolute -top-4 -right-4 w-full h-full rounded-[3rem] bg-gradient-to-br from-[hsl(var(--temple-gold))] to-[hsl(var(--sacred-saffron))] opacity-20 blur-2xl"></div>
+            
+            {/* Main image */}
+            <div className="relative rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white">
               <img
-                src="https://api.builder.io/api/v1/image/assets/TEMP/07678c7198338afe52a63dd6b796d6767bb298e8?width=267"
-                alt="Temple tour"
-                className="w-full h-[89px] rounded-t-[10px] object-cover"
+                src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&h=700&fit=crop"
+                alt="Tirupati Temple"
+                className="w-full h-[500px] object-cover"
               />
-              <div className="p-4">
-                <p className="text-[#2D3134] text-xs font-medium">
-                  Tirupati Darshan
-                </p>
-              </div>
-              <div className="absolute top-10 right-3 bg-white rounded-[5px] px-2 py-1 flex items-center gap-1">
-                <svg
-                  width="10"
-                  height="12"
-                  viewBox="0 0 10 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M9.90117 5.68373C9.90117 5.02787 9.77341 4.37844 9.52518 3.7725C9.27696 3.16657 8.91312 2.616 8.45446 2.15224C7.99579 1.68848 7.45128 1.32061 6.852 1.06962C6.25273 0.818634 5.61043 0.689453 4.96178 0.689453C4.31313 0.689453 3.67083 0.818634 3.07155 1.06962C2.47228 1.32061 1.92776 1.68848 1.4691 2.15224C1.01043 2.616 0.646601 3.16657 0.398374 3.7725C0.150146 4.37844 0.0223846 5.02787 0.0223846 5.68373C0.0223846 6.67331 0.311692 7.59368 0.802103 8.36994H0.796458C2.46174 11.0062 4.96178 12.7635 4.96178 12.7635L9.1271 8.36994H9.12216C9.6305 7.56826 9.90085 6.63602 9.90117 5.68373ZM4.96178 7.82413C4.40035 7.82413 3.86191 7.59863 3.46492 7.19722C3.06792 6.79582 2.8449 6.2514 2.8449 5.68373C2.8449 5.11606 3.06792 4.57164 3.46492 4.17023C3.86191 3.76883 4.40035 3.54332 4.96178 3.54332C5.52321 3.54332 6.06165 3.76883 6.45864 4.17023C6.85563 4.57164 7.07866 5.11606 7.07866 5.68373C7.07866 6.2514 6.85563 6.79582 6.45864 7.19722C6.06165 7.59863 5.52321 7.82413 4.96178 7.82413Z"
-                    fill="#2D3134"
-                  />
-                </svg>
-                <span className="text-[#2D3134] text-[10px] font-medium">
-                  Tirupati
-                </span>
+              
+              {/* Overlay gradient */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+
+              {/* Floating card */}
+              <div className="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-sm rounded-2xl p-5 shadow-xl border-l-4 border-[hsl(var(--sacred-saffron))]">
+                <div className="flex items-start gap-4">
+                  <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
+                    <img
+                      src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=100&h=100&fit=crop"
+                      alt="Temple Icon"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-['Playfair_Display'] text-lg font-bold text-[hsl(var(--foreground))] mb-1">
+                      Sri Venkateswara Temple
+                    </h3>
+                    <p className="text-sm text-[hsl(var(--muted-foreground))] font-['Lato'] mb-2">
+                      Tirumala, Tirupati
+                    </p>
+                    <div className="flex items-center gap-1">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <svg
+                          key={star}
+                          className="w-4 h-4 fill-[hsl(var(--temple-gold))]"
+                          viewBox="0 0 20 20"
+                        >
+                          <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                        </svg>
+                      ))}
+                      <span className="ml-2 text-sm font-semibold text-[hsl(var(--foreground))] font-['Lato']">
+                        5.0 Divine
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

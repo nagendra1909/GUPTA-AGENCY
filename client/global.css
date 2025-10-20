@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sen:wght@400;700;800&family=Poppins:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Playfair+Display:wght@500;600;700;800;900&family=Lato:wght@300;400;700;900&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -6,65 +6,76 @@
 
 @layer base {
   :root {
-    --background: 38 22% 96%;
-    --foreground: 210 7% 18%;
+    /* Tirupati-inspired color palette */
+    --background: 42 33% 97%; /* Cream/Ivory like temple walls */
+    --foreground: 24 24% 15%; /* Deep brown */
 
     --card: 0 0% 100%;
-    --card-foreground: 210 7% 18%;
+    --card-foreground: 24 24% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 210 7% 18%;
+    --popover-foreground: 24 24% 15%;
 
-    --primary: 12 91% 63%;
+    /* Sacred saffron/gold primary */
+    --primary: 28 95% 52%; /* Temple saffron */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 45 100% 75%;
-    --secondary-foreground: 210 7% 18%;
+    /* Temple gold accent */
+    --secondary: 43 95% 58%; /* Gold */
+    --secondary-foreground: 24 24% 15%;
 
-    --muted: 38 22% 96%;
-    --muted-foreground: 210 4% 39%;
+    --muted: 42 33% 94%;
+    --muted-foreground: 24 10% 45%;
 
-    --accent: 45 100% 75%;
-    --accent-foreground: 210 7% 18%;
+    /* Accent with red kumkum tone */
+    --accent: 8 88% 52%; /* Sacred red */
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 12 91% 63%;
+    --border: 42 25% 88%;
+    --input: 42 25% 88%;
+    --ring: 28 95% 52%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
+
+    /* Custom sacred colors */
+    --sacred-saffron: 28 95% 52%;
+    --temple-gold: 43 95% 58%;
+    --kumkum-red: 8 88% 52%;
+    --sandalwood: 36 28% 82%;
+    --lotus-pink: 340 75% 75%;
   }
 
   .dark {
-    --background: 210 7% 18%;
-    --foreground: 0 0% 98%;
+    --background: 24 24% 12%;
+    --foreground: 42 33% 95%;
 
-    --card: 210 7% 18%;
-    --card-foreground: 0 0% 98%;
+    --card: 24 24% 15%;
+    --card-foreground: 42 33% 95%;
 
-    --popover: 210 7% 18%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 24 24% 15%;
+    --popover-foreground: 42 33% 95%;
 
-    --primary: 12 91% 63%;
+    --primary: 28 95% 52%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 7% 25%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 43 95% 58%;
+    --secondary-foreground: 24 24% 15%;
 
-    --muted: 210 7% 25%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 24 20% 22%;
+    --muted-foreground: 42 20% 70%;
 
-    --accent: 210 7% 25%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 8 88% 52%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 210 7% 25%;
-    --input: 210 7% 25%;
-    --ring: 12 91% 63%;
+    --border: 24 20% 25%;
+    --input: 24 20% 25%;
+    --ring: 28 95% 52%;
   }
 }
 
@@ -74,13 +85,17 @@
   }
 
   body {
-    @apply bg-[#FAF8ED] text-foreground;
+    @apply bg-[hsl(var(--background))] text-foreground;
     font-family:
-      "Inter",
+      "Lato",
       -apple-system,
       Roboto,
       Helvetica,
       sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Playfair Display", Georgia, serif;
   }
 
   :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
@@ -92,5 +107,38 @@
   code {
     overflow-x: auto;
     white-space: pre;
+  }
+}
+
+/* Sacred decorative patterns */
+@layer utilities {
+  .pattern-mandala {
+    background-image: radial-gradient(circle at center, transparent 40%, hsl(var(--sacred-saffron) / 0.05) 40%, hsl(var(--sacred-saffron) / 0.05) 42%, transparent 42%);
+    background-size: 40px 40px;
+  }
+
+  .border-traditional {
+    border-image: linear-gradient(90deg, 
+      hsl(var(--temple-gold)), 
+      hsl(var(--sacred-saffron)), 
+      hsl(var(--kumkum-red)),
+      hsl(var(--sacred-saffron)),
+      hsl(var(--temple-gold))
+    ) 1;
+  }
+
+  .gradient-sacred {
+    background: linear-gradient(135deg, 
+      hsl(var(--sacred-saffron)) 0%, 
+      hsl(var(--temple-gold)) 50%,
+      hsl(var(--kumkum-red)) 100%
+    );
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--sacred-saffron)), hsl(var(--kumkum-red)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 }

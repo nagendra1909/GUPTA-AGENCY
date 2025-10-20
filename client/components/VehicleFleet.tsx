@@ -5,7 +5,7 @@ const vehicles = [
     price: "₹12/km",
     features: ["AC", "Music System", "GPS Tracking"],
     image:
-      "https://api.builder.io/api/v1/image/assets/TEMP/ca5d23443f102ae5fcfaf436e3bb21c83ebd4a53?width=540",
+      "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=540&h=360&fit=crop",
   },
   {
     name: "SUV/Innova",
@@ -13,7 +13,7 @@ const vehicles = [
     price: "₹18/km",
     features: ["AC", "Spacious", "Luggage Space"],
     image:
-      "https://api.builder.io/api/v1/image/assets/TEMP/acd8f58a6ea6e7366ad56f53b158fc9bdf0361b2?width=740",
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=740&h=420&fit=crop",
   },
   {
     name: "Tempo Traveller",
@@ -21,7 +21,7 @@ const vehicles = [
     price: "₹25/km",
     features: ["AC", "Pushback Seats", "Entertainment"],
     image:
-      "https://api.builder.io/api/v1/image/assets/TEMP/95b3b56f0d47b47ffb0cd72fcc0b320f83635745?width=940",
+      "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=940&h=480&fit=crop",
   },
 ];
 
