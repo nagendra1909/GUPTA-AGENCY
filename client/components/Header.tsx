@@ -52,6 +52,9 @@ export default function Header() {
           <img 
             src="/airavatam-logo.png" 
             alt="Airavatam Travels" 
+            width={56}
+            height={56}
+            loading="eager"
             className="w-full h-full object-contain"
           />
         </div>

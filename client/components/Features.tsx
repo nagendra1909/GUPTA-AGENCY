@@ -17,6 +17,9 @@ export default function Features() {
               <img
                 src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&h=700&fit=crop"
                 alt="Pilgrims on spiritual journey"
+                width={600}
+                height={700}
+                loading="lazy"
                 className="w-full h-[350px] sm:h-[450px] lg:h-[550px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>

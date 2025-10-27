@@ -101,7 +101,7 @@ export default function VehicleFleet() {
             <div className="relative h-48 overflow-hidden bg-gradient-to-br from-[hsl(var(--sacred-saffron))/5] to-[hsl(var(--kumkum-red))/5]">
               <img 
                 src={vehicle.image} 
-                alt={vehicle.name}
+                alt={`Image of ${vehicle.name}`}
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
               {/* Badge */}
@@ -247,7 +247,7 @@ export default function VehicleFleet() {
                 </div>
                 <div>
                   <p className="text-[hsl(var(--foreground))] font-semibold font-['Lato']">
-                    Driver Batta Included
+                    Driver Included
                   </p>
                   <p className="text-[hsl(var(--muted-foreground))] text-sm mt-1">
                     Driver allowance is already included in the base fare

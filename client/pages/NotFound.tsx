@@ -6,10 +6,33 @@ const NotFound = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    // Set meta tags for SEO (noindex for 404 pages)
+    document.title = "404 - Page Not Found | Airavatam Travels";
+    
+    // Add or update noindex meta tag
+    let metaRobots = document.querySelector('meta[name="robots"]');
+    if (metaRobots) {
+      metaRobots.setAttribute('content', 'noindex, nofollow');
+    } else {
+      metaRobots = document.createElement('meta');
+      metaRobots.setAttribute('name', 'robots');
+      metaRobots.setAttribute('content', 'noindex, nofollow');
+      document.head.appendChild(metaRobots);
+    }
+
     console.error(
       "404 Error: User attempted to access non-existent route:",
       location.pathname,
     );
+
+    // Cleanup: restore default robots meta when leaving 404 page
+    return () => {
+      const metaRobots = document.querySelector('meta[name="robots"]');
+      if (metaRobots) {
+        metaRobots.setAttribute('content', 'index, follow');
+      }
+      document.title = "Airavatam Travels - Your Trusted Travel Partner";
+    };
   }, [location.pathname]);
 
   const scrollToSection = (sectionId: string) => {

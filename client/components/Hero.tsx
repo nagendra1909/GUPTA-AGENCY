@@ -175,6 +175,9 @@ export default function Hero() {
               <img
                 src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&h=700&fit=crop"
                 alt="Tirupati Temple"
+                width={600}
+                height={700}
+                loading="eager"
                 className="w-full h-[400px] lg:h-[500px] object-cover"
               />
               
@@ -188,6 +191,9 @@ export default function Hero() {
                     <img
                       src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=100&h=100&fit=crop"
                       alt="Temple Icon"
+                      width={100}
+                      height={100}
+                      loading="lazy"
                       className="w-full h-full object-cover"
                     />
                   </div>
