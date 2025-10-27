@@ -47,19 +47,23 @@ export default function Header() {
   return (
     <header className="w-full h-[90px] flex items-center justify-between px-4 sm:px-8 lg:px-24 relative border-b-2 border-[hsl(var(--temple-gold))/0.3] bg-white/80 backdrop-blur-sm sticky top-0 z-50">
       <div className="flex items-center gap-2 sm:gap-3">
-        {/* Om symbol or Gopuram icon */}
-        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] flex items-center justify-center shadow-lg">
-          <span className="text-white text-xl sm:text-2xl font-bold">ॐ</span>
+        {/* Airavatam Elephant Logo */}
+        <div className="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center">
+          <img 
+            src="/airavatam-logo.png" 
+            alt="Airavatam Travels" 
+            className="w-full h-full object-contain"
+          />
         </div>
         <div>
           <button 
             onClick={() => scrollToSection('home')}
             className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-lg sm:text-2xl font-bold block leading-tight hover:text-[hsl(var(--sacred-saffron))] transition-colors cursor-pointer"
           >
-            Sri Ishanka
+            Airavatam
           </button>
           <span className="text-[hsl(var(--sacred-saffron))] text-[10px] sm:text-xs font-['Lato'] tracking-wider">
-            TIRUPATI TOURS
+            TRAVELS
           </span>
         </div>
       </div>

@@ -38,36 +38,35 @@ export default function Hero() {
         <div className="flex-1 max-w-2xl w-full">
           {/* Sacred badge */}
           <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-gradient-to-r from-[hsl(var(--sacred-saffron))/10] to-[hsl(var(--kumkum-red))/10] border border-[hsl(var(--sacred-saffron))/30] mb-4 sm:mb-6">
-            <span className="text-xl sm:text-2xl">🙏</span>
+            <span className="text-xl sm:text-2xl">�</span>
             <span className="text-[hsl(var(--sacred-saffron))] font-['Lato'] font-semibold text-xs sm:text-sm tracking-wide">
-              BLESSED JOURNEYS SINCE 1995
+              TRUSTED TRAVEL PARTNER
             </span>
           </div>
 
           <h1 className="font-['Playfair_Display'] text-3xl sm:text-5xl lg:text-7xl font-bold leading-tight text-[hsl(var(--foreground))] mb-4 sm:mb-6">
-            Experience Divine{" "}
-            <span className="text-gradient">Tirupati Darshan</span>
+            Travel with{" "}
+            <span className="text-gradient">Airavatam Travels</span>
           </h1>
           
           <p className="text-[hsl(var(--muted-foreground))] text-base sm:text-lg lg:text-xl leading-relaxed mb-6 sm:mb-8 font-['Lato']">
-            Embark on a sacred pilgrimage to Lord Venkateswara with Sri Ishanka Travels. 
-            We provide blessed journeys with comfortable transportation, expert guidance, 
-            and devotional care for your spiritual experience.
+            Your reliable transportation partner for all journeys. From temple tours to outstation trips, 
+            we provide comfortable vehicles with professional drivers for safe and memorable travels.
           </p>
 
           {/* Stats */}
           <div className="flex flex-wrap gap-4 sm:gap-8 mb-6 sm:mb-10 justify-center lg:justify-start">
             <div className="text-center">
               <div className="text-3xl font-bold text-[hsl(var(--sacred-saffron))] font-['Playfair_Display']">
-                50K+
+                10K+
               </div>
               <div className="text-sm text-[hsl(var(--muted-foreground))] font-['Lato']">
-                Pilgrims Served
+                Happy Customers
               </div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-bold text-[hsl(var(--sacred-saffron))] font-['Playfair_Display']">
-                28+
+                15+
               </div>
               <div className="text-sm text-[hsl(var(--muted-foreground))] font-['Lato']">
                 Years Experience
@@ -75,10 +74,10 @@ export default function Hero() {
             </div>
             <div className="text-center">
               <div className="text-3xl font-bold text-[hsl(var(--sacred-saffron))] font-['Playfair_Display']">
-                100%
+                50+
               </div>
               <div className="text-sm text-[hsl(var(--muted-foreground))] font-['Lato']">
-                Devotee Satisfaction
+                Vehicles
               </div>
             </div>
           </div>
@@ -87,7 +86,7 @@ export default function Hero() {
           <div className="bg-white/80 backdrop-blur-sm rounded-xl sm:rounded-2xl p-5 sm:p-8 shadow-xl border-2 border-[hsl(var(--temple-gold))/30]">
             <h3 className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-xl sm:text-2xl font-bold mb-4 sm:mb-6 flex items-center gap-2">
               <span className="text-2xl sm:text-3xl">✨</span>
-              Why Choose Sri Ishanka Travels?
+              Why Choose Airavatam Travels?
             </h3>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
@@ -111,10 +110,10 @@ export default function Hero() {
                 </div>
                 <div>
                   <h4 className="font-['Lato'] font-bold text-[hsl(var(--foreground))] mb-1">
-                    Expert Guidance
+                    Professional Service
                   </h4>
                   <p className="text-sm text-[hsl(var(--muted-foreground))] font-['Lato']">
-                    Knowledgeable guides for complete temple assistance
+                    Courteous drivers with local knowledge and expertise
                   </p>
                 </div>
               </div>
@@ -150,7 +149,7 @@ export default function Hero() {
 
             <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
               <button className="px-6 sm:px-8 py-3 sm:py-4 rounded-xl bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] text-white font-['Lato'] font-bold text-base sm:text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2 w-full sm:w-auto">
-                <span>Book Your Darshan Now</span>
+                <span>Book Your Ride Now</span>
                 <span className="text-xl">→</span>
               </button>
               <button 

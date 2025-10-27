@@ -49,20 +49,24 @@ export default function Footer() {
       <div className="flex flex-col lg:flex-row justify-between mb-8 sm:mb-12 gap-8 sm:gap-12">
         <div className="max-w-sm">
           <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] flex items-center justify-center shadow-lg">
-              <span className="text-white text-xl sm:text-2xl font-bold">ॐ</span>
+            <div className="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center">
+              <img 
+                src="/airavatam-logo.png" 
+                alt="Airavatam Travels" 
+                className="w-full h-full object-contain"
+              />
             </div>
             <div>
               <span className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-lg sm:text-xl font-bold block leading-tight">
-                Sri Ishanka Travels
+                Airavatam Travels
               </span>
               <span className="text-[hsl(var(--sacred-saffron))] text-[10px] sm:text-xs font-['Lato'] tracking-wider">
-                TIRUPATI TEMPLE TOURS
+                YOUR JOURNEY PARTNER
               </span>
             </div>
           </div>
           <p className="text-[hsl(var(--muted-foreground))] font-['Lato'] text-sm sm:text-base leading-relaxed">
-            Your trusted spiritual travel partner in Tirupati. We provide blessed journeys with comfortable transportation and devotional care for unforgettable pilgrimage experiences.
+            Your trusted travel partner for all journeys. We provide comfortable transportation and reliable service for memorable travel experiences across Andhra Pradesh and beyond.
           </p>
         </div>
 
@@ -140,10 +144,10 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2 hover:text-[hsl(var(--sacred-saffron))] transition-colors">
                 <span>✉️</span> 
-                <a href="mailto:info@ishankatravels.com">info@ishankatravels.com</a>
+                <a href="mailto:info@airavatamtravels.com">info@airavatamtravels.com</a>
               </li>
               <li className="flex items-center gap-2">
-                <span>📍</span> Tirupati, Andhra Pradesh
+                <span>📍</span> Andhra Pradesh, India
               </li>
               <li className="flex items-center gap-2">
                 <span>⏰</span> 24/7 Available
@@ -155,7 +159,7 @@ export default function Footer() {
 
       <div className="border-t-2 border-[hsl(var(--border))] pt-6 sm:pt-8 flex flex-col lg:flex-row items-center justify-between gap-4 sm:gap-6">
         <p className="text-[hsl(var(--muted-foreground))] font-['Lato'] text-xs sm:text-sm text-center lg:text-left">
-          © 2024 Sri Ishanka Travels. All rights reserved. Made with 🙏 for devotees.
+          © 2024 Airavatam Travels. All rights reserved.
         </p>
         <div className="flex items-center gap-3 sm:gap-4">
           <a
