@@ -22,7 +22,7 @@ const bikes = [
     monthlyRate: "₹8,000",
     mileage: "50-55 kmpl",
     features: ["Smooth Ride", "Spacious Storage", "LED Lights", "Bluetooth"],
-    image: "https://images.unsplash.com/photo-1558980664-10e7170b5df9?w=800&h=600&fit=crop&q=80",
+    image: "https://cdn.bikedekho.com/processedimages/tvs/jupiter-125/640X309/jupiter-12568d3dc5f864c7.jpg?tr=w-300",
     badge: "Premium",
     icon: "🛵",
     color: "from-[hsl(var(--temple-gold))] to-[hsl(var(--sacred-saffron))]"

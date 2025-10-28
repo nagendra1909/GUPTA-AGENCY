@@ -43,10 +43,10 @@ export default function Index() {
           <VehicleFleet />
         </section>
         
-        {/* Contact/Newsletter Section */}
+        {/* Contact/Newsletter Section
         <section id="contact">
           <Newsletter />
-        </section>
+        </section> */}
       </main>
       <Footer />
     </div>
