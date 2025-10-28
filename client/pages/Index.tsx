@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import BikeRentals from "@/components/BikeRentals";
 import Categories from "@/components/Categories";
 import Features from "@/components/Features";
 import PopularDestinations from "@/components/PopularDestinations";
@@ -15,6 +16,11 @@ export default function Index() {
         {/* Home Section */}
         <section id="home">
           <Hero />
+        </section>
+        
+        {/* Bike Rentals Section - High Priority */}
+        <section id="bike-rentals">
+          <BikeRentals />
         </section>
         
         {/* About Section */}

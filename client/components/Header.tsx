@@ -23,7 +23,7 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ["home", "about", "destinations", "packages", "fleet", "contact"];
+      const sections = ["home", "bike-rentals", "about", "destinations", "packages", "fleet", "contact"];
       const scrollPosition = window.scrollY + 150; // Offset for better detection
 
       for (const sectionId of sections) {
@@ -86,6 +86,20 @@ export default function Header() {
           }`}></div>
         </button>
         
+        <button
+          onClick={() => scrollToSection('bike-rentals')}
+          className={`text-base font-['Lato'] font-medium relative group cursor-pointer transition-colors ${
+            activeSection === 'bike-rentals' 
+              ? 'text-[hsl(var(--sacred-saffron))]' 
+              : 'text-[hsl(var(--foreground))] hover:text-[hsl(var(--sacred-saffron))]'
+          }`}
+        >
+          Bike Rentals
+          <div className={`absolute bottom-[-6px] left-0 w-full h-0.5 bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] transition-transform ${
+            activeSection === 'bike-rentals' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+          }`}></div>
+        </button>
+        
         <button 
           onClick={() => scrollToSection('about')}
           className={`text-base font-['Lato'] font-medium relative group cursor-pointer transition-colors ${
@@ -122,7 +136,7 @@ export default function Header() {
               : 'text-[hsl(var(--foreground))] hover:text-[hsl(var(--sacred-saffron))]'
           }`}
         >
-          Darshan Packages
+          Packages
           <div className={`absolute bottom-[-6px] left-0 w-full h-0.5 bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] transition-transform ${
             activeSection === 'packages' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
           }`}></div>
@@ -136,7 +150,7 @@ export default function Header() {
               : 'text-[hsl(var(--foreground))] hover:text-[hsl(var(--sacred-saffron))]'
           }`}
         >
-          Our Fleet
+          Car Fleet
           <div className={`absolute bottom-[-6px] left-0 w-full h-0.5 bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] transition-transform ${
             activeSection === 'fleet' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
           }`}></div>
@@ -175,6 +189,16 @@ export default function Header() {
               Home
             </button>
             <button 
+              onClick={() => scrollToSection('bike-rentals')}
+              className={`text-left px-4 py-3 rounded-lg font-['Lato'] font-medium transition-all ${
+                activeSection === 'bike-rentals' 
+                  ? 'bg-[hsl(var(--sacred-saffron))/10] text-[hsl(var(--sacred-saffron))]' 
+                  : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--sacred-saffron))/5]'
+              }`}
+            >
+              🏍️ Bike Rentals
+            </button>
+            <button 
               onClick={() => scrollToSection('about')}
               className={`text-left px-4 py-3 rounded-lg font-['Lato'] font-medium transition-all ${
                 activeSection === 'about' 
@@ -202,7 +226,7 @@ export default function Header() {
                   : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--sacred-saffron))/5]'
               }`}
             >
-              Darshan Packages
+              Packages
             </button>
             <button 
               onClick={() => scrollToSection('fleet')}
@@ -212,7 +236,7 @@ export default function Header() {
                   : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--sacred-saffron))/5]'
               }`}
             >
-              Our Fleet
+              Car Fleet
             </button>
           </nav>
         </div>

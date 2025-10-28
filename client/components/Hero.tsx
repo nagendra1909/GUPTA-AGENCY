@@ -37,11 +37,27 @@ export default function Hero() {
       <div className="flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12 relative z-10">
         <div className="flex-1 max-w-2xl w-full">
           {/* Sacred badge */}
-          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-gradient-to-r from-[hsl(var(--sacred-saffron))/10] to-[hsl(var(--kumkum-red))/10] border border-[hsl(var(--sacred-saffron))/30] mb-4 sm:mb-6">
-            <span className="text-xl sm:text-2xl">�</span>
-            <span className="text-[hsl(var(--sacred-saffron))] font-['Lato'] font-semibold text-xs sm:text-sm tracking-wide">
-              TRUSTED TRAVEL PARTNER
+          <div
+            className="relative inline-flex items-center gap-3 px-3 sm:px-4 py-2 rounded-full bg-gradient-to-r from-[hsl(var(--sacred-saffron))/10] to-[hsl(var(--kumkum-red))/10] border border-[hsl(var(--sacred-saffron))/30] mb-4 sm:mb-6 shadow-sm hover:shadow-md transition-shadow"
+            role="status"
+            aria-label="Trusted travel partner"
+            title="Trusted travel partner — verified"
+          >
+            <span className="relative flex items-center justify-center w-6 h-6 rounded-full bg-[hsl(var(--sacred-saffron))] flex-shrink-0">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-[hsl(var(--sacred-saffron))] opacity-30 animate-ping"></span>
+              <svg className="relative w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+                <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </span>
+
+            <div className="flex flex-col sm:flex-row sm:items-baseline gap-0">
+              <span className="text-[hsl(var(--sacred-saffron))] font-['Lato'] font-semibold text-xs sm:text-sm tracking-wide">
+                TRUSTED TRAVEL PARTNER
+              </span>
+              {/* <span className="hidden sm:inline ml-2 text-[hsl(var(--muted-foreground))] text-xs font-['Lato']">
+                Verified • 15+ yrs
+              </span> */}
+            </div>
           </div>
 
           <h1 className="font-['Playfair_Display'] text-3xl sm:text-5xl lg:text-7xl font-bold leading-tight text-[hsl(var(--foreground))] mb-4 sm:mb-6">
