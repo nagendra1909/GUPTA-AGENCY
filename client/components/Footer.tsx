@@ -45,7 +45,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full px-4 sm:px-8 lg:px-24 py-12 sm:py-16 bg-gradient-to-b from-[hsl(var(--background))] to-white border-t-2 border-[hsl(var(--temple-gold))/0.3]">
+    <footer className="w-full px-4 sm:px-8 lg:px-24 py-12 sm:py-16 bg-[#F5E6B3] border-t-2 border-[hsl(var(--temple-gold))/0.3]">
       <div className="flex flex-col lg:flex-row justify-between mb-8 sm:mb-12 gap-8 sm:gap-12">
         <div className="max-w-sm">
           <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">

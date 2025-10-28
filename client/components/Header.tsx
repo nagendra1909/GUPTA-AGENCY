@@ -45,15 +45,15 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="w-full h-[90px] flex items-center justify-between px-4 sm:px-8 lg:px-24 relative border-b-2 border-[hsl(var(--temple-gold))/0.3] bg-white/80 backdrop-blur-sm sticky top-0 z-50">
+    <header className="w-full h-[90px] flex items-center justify-between px-4 sm:px-8 lg:px-24 relative border-b-2 border-[hsl(var(--temple-gold))/0.3] bg-[#F5E6B3] sticky top-0 z-50 shadow-sm">
       <div className="flex items-center gap-2 sm:gap-3">
         {/* Airavatam Elephant Logo */}
-        <div className="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center">
+        <div className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
           <img 
             src="/airavatam-logo.png" 
             alt="Airavatam Travels" 
-            width={56}
-            height={56}
+            width={80}
+            height={80}
             loading="eager"
             className="w-full h-full object-contain"
           />
@@ -99,6 +99,20 @@ export default function Header() {
             activeSection === 'bike-rentals' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
           }`}></div>
         </button>
+
+        <button 
+          onClick={() => scrollToSection('fleet')}
+          className={`text-base font-['Lato'] font-medium relative group cursor-pointer transition-colors ${
+            activeSection === 'fleet' 
+              ? 'text-[hsl(var(--sacred-saffron))]' 
+              : 'text-[hsl(var(--foreground))] hover:text-[hsl(var(--sacred-saffron))]'
+          }`}
+        >
+          Car Fleet
+          <div className={`absolute bottom-[-6px] left-0 w-full h-0.5 bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] transition-transform ${
+            activeSection === 'fleet' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+          }`}></div>
+        </button>
         
         <button 
           onClick={() => scrollToSection('about')}
@@ -142,19 +156,7 @@ export default function Header() {
           }`}></div>
         </button>
         
-        <button 
-          onClick={() => scrollToSection('fleet')}
-          className={`text-base font-['Lato'] font-medium relative group cursor-pointer transition-colors ${
-            activeSection === 'fleet' 
-              ? 'text-[hsl(var(--sacred-saffron))]' 
-              : 'text-[hsl(var(--foreground))] hover:text-[hsl(var(--sacred-saffron))]'
-          }`}
-        >
-          Car Fleet
-          <div className={`absolute bottom-[-6px] left-0 w-full h-0.5 bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] transition-transform ${
-            activeSection === 'fleet' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-          }`}></div>
-        </button>
+        
       </nav>
 
       {/* Mobile Menu Button */}
@@ -176,7 +178,7 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden absolute top-[90px] left-0 right-0 bg-white/95 backdrop-blur-md shadow-2xl border-b-2 border-[hsl(var(--temple-gold))/0.3]">
+        <div className="lg:hidden absolute top-[90px] left-0 right-0 bg-[#F5E6B3] shadow-2xl border-b-2 border-[hsl(var(--temple-gold))/0.3]">
           <nav className="flex flex-col p-4 space-y-1">
             <button
               onClick={() => scrollToSection('home')}

@@ -22,6 +22,11 @@ export default function Index() {
         <section id="bike-rentals">
           <BikeRentals />
         </section>
+
+        {/* Fleet Section */}
+        <section id="fleet">
+          <VehicleFleet />
+        </section>
         
         {/* About Section */}
         <section id="about">
@@ -38,10 +43,7 @@ export default function Index() {
           <PopularDestinations />
         </section>
         
-        {/* Fleet Section */}
-        <section id="fleet">
-          <VehicleFleet />
-        </section>
+        
         
         {/* Contact/Newsletter Section
         <section id="contact">
