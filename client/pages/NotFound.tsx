@@ -7,7 +7,7 @@ const NotFound = () => {
 
   useEffect(() => {
     // Set meta tags for SEO (noindex for 404 pages)
-    document.title = "404 - Page Not Found | Airavatam Travels";
+    document.title = "404 - Page Not Found | GUPTAS AGENCY";
     
     // Add or update noindex meta tag
     let metaRobots = document.querySelector('meta[name="robots"]');
@@ -31,7 +31,7 @@ const NotFound = () => {
       if (metaRobots) {
         metaRobots.setAttribute('content', 'index, follow');
       }
-      document.title = "Airavatam Travels - Your Trusted Travel Partner";
+      document.title = "GUPTAS AGENCY - Your Trusted Travel Partner";
     };
   }, [location.pathname]);
 
@@ -147,7 +147,7 @@ const NotFound = () => {
           <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/80 backdrop-blur-sm border border-[hsl(var(--border))] shadow-md">
             <span className="text-2xl">🙏</span>
             <p className="text-[hsl(var(--muted-foreground))] font-['Lato'] text-sm">
-              <span className="font-bold text-[hsl(var(--sacred-saffron))]">Sri Ishanka Travels</span> - Your trusted pilgrimage partner
+              <span className="font-bold text-[hsl(var(--sacred-saffron))]">GUPTAS Travels</span> - Your trusted pilgrimage partner
             </p>
           </div>
         </div>

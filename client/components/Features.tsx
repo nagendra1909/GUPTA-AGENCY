@@ -76,7 +76,7 @@ export default function Features() {
           <div className="inline-flex items-center gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[hsl(var(--sacred-saffron))/15] to-[hsl(var(--kumkum-red))/10] mb-4 sm:mb-6 border border-[hsl(var(--sacred-saffron))/20] hover:scale-105 transition-transform duration-300">
             <span className="text-xl sm:text-2xl">✨</span>
             <span className="text-[hsl(var(--sacred-saffron))] font-['Lato'] font-bold text-xs sm:text-sm tracking-widest">
-              ABOUT SRI ISHANKA TRAVELS
+              ABOUT  GUPTAS TRAVELS
             </span>
           </div>
           

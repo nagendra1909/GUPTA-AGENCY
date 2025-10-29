@@ -6,76 +6,77 @@
 
 @layer base {
   :root {
-    /* Tirupati-inspired color palette */
-    --background: 42 33% 97%; /* Cream/Ivory like temple walls */
-    --foreground: 24 24% 15%; /* Deep brown */
+    /* Light Green & White Premium Palette */
+    --background: 140 40% 96%; /* Very light mint green background */
+    --foreground: 120 40% 15%; /* Dark forest green text */
 
-    --card: 0 0% 100%;
-    --card-foreground: 24 24% 15%;
+    --card: 0 0% 100%; /* Pure white cards */
+    --card-foreground: 120 40% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 24 24% 15%;
+    --popover-foreground: 120 40% 15%;
 
-    /* Sacred saffron/gold primary */
-    --primary: 28 95% 52%; /* Temple saffron */
+    /* Emerald green primary */
+    --primary: 140 75% 46%; /* Emerald green #34a870 */
     --primary-foreground: 0 0% 100%;
 
-    /* Temple gold accent */
-    --secondary: 43 95% 58%; /* Gold */
-    --secondary-foreground: 24 24% 15%;
+    /* Light seafoam mint accent */
+    --secondary: 160 85% 68%; /* Light seafoam #b8e6d5 */
+    --secondary-foreground: 120 40% 15%;
 
-    --muted: 42 33% 94%;
-    --muted-foreground: 24 10% 45%;
+    --muted: 140 30% 80%;
+    --muted-foreground: 120 40% 40%;
 
-    /* Accent with red kumkum tone */
-    --accent: 8 88% 52%; /* Sacred red */
+    /* Sage green accent */
+    --accent: 140 70% 55%; /* Light sage #5dbd7f */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 42 25% 88%;
-    --input: 42 25% 88%;
-    --ring: 28 95% 52%;
+    --border: 140 30% 85%;
+    --input: 140 30% 90%;
+    --ring: 140 75% 46%;
 
     --radius: 0.75rem;
 
-    /* Custom sacred colors */
-    --sacred-saffron: 28 95% 52%;
-    --temple-gold: 43 95% 58%;
-    --kumkum-red: 8 88% 52%;
-    --sandalwood: 36 28% 82%;
-    --lotus-pink: 340 75% 75%;
+    /* Custom light green palette */
+    --emerald-green: 140 75% 46%;
+    --light-seafoam: 160 85% 68%;
+    --light-sage: 140 70% 55%;
+    --light-mint: 140 40% 96%;
+    --dark-forest: 120 40% 15%;
   }
 
   .dark {
-    --background: 24 24% 12%;
-    --foreground: 42 33% 95%;
+    /* Dark mode also uses light green & white concept */
+    --background: 120 40% 12%;
+    --foreground: 140 40% 95%;
 
-    --card: 24 24% 15%;
-    --card-foreground: 42 33% 95%;
+    --card: 120 40% 18%;
+    --card-foreground: 140 40% 95%;
 
-    --popover: 24 24% 15%;
-    --popover-foreground: 42 33% 95%;
+    --popover: 120 40% 18%;
+    --popover-foreground: 140 40% 95%;
 
-    --primary: 28 95% 52%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 140 75% 55%;
+    --primary-foreground: 120 40% 12%;
 
-    --secondary: 43 95% 58%;
-    --secondary-foreground: 24 24% 15%;
+    --secondary: 160 85% 65%;
+    --secondary-foreground: 120 40% 12%;
 
-    --muted: 24 20% 22%;
-    --muted-foreground: 42 20% 70%;
+    --muted: 120 20% 30%;
+    --muted-foreground: 140 40% 80%;
 
-    --accent: 8 88% 52%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 140 70% 60%;
+    --accent-foreground: 120 40% 12%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 24 20% 25%;
-    --input: 24 20% 25%;
-    --ring: 28 95% 52%;
+    --border: 120 30% 25%;
+    --input: 120 30% 25%;
+    --ring: 140 75% 55%;
   }
 }
 
@@ -110,35 +111,77 @@
   }
 }
 
-/* Sacred decorative patterns */
+/* Premium design utilities */
 @layer utilities {
-  .pattern-mandala {
-    background-image: radial-gradient(circle at center, transparent 40%, hsl(var(--sacred-saffron) / 0.05) 40%, hsl(var(--sacred-saffron) / 0.05) 42%, transparent 42%);
-    background-size: 40px 40px;
+  /* Glassmorphism effect - light green */
+  .glassmorphism {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(52, 168, 112, 0.15);
   }
 
-  .border-traditional {
-    border-image: linear-gradient(90deg, 
-      hsl(var(--temple-gold)), 
-      hsl(var(--sacred-saffron)), 
-      hsl(var(--kumkum-red)),
-      hsl(var(--sacred-saffron)),
-      hsl(var(--temple-gold))
-    ) 1;
+  .glassmorphism-dark {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(52, 168, 112, 0.2);
   }
 
-  .gradient-sacred {
+  /* Emerald glow effect */
+  .emerald-glow {
+    box-shadow: 0 0 20px rgba(52, 168, 112, 0.25);
+  }
+
+  .emerald-glow-sm {
+    box-shadow: 0 0 12px rgba(52, 168, 112, 0.15);
+  }
+
+  /* Green gradients - light palette */
+  .gradient-emerald {
     background: linear-gradient(135deg, 
-      hsl(var(--sacred-saffron)) 0%, 
-      hsl(var(--temple-gold)) 50%,
-      hsl(var(--kumkum-red)) 100%
+      #34a870 0%, 
+      #5dbd7f 50%,
+      #b8e6d5 100%
     );
   }
 
-  .text-gradient {
-    background: linear-gradient(135deg, hsl(var(--sacred-saffron)), hsl(var(--kumkum-red)));
+  .gradient-premium {
+    background: linear-gradient(135deg, 
+      #e8f5e9 0%, 
+      #b8e6d5 50%,
+      #34a870 100%
+    );
+  }
+
+  .text-gradient-green {
+    background: linear-gradient(135deg, #34a870, #5dbd7f);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+
+  /* Smooth transitions */
+  .smooth-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Hover effects */
+  .hover-emerald:hover {
+    color: #34a870;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Border utilities */
+  .border-emerald-subtle {
+    border-color: rgba(52, 168, 112, 0.2);
+  }
+
+  .border-emerald-glow {
+    border-color: #34a870;
+    box-shadow: 0 0 15px rgba(52, 168, 112, 0.15);
   }
 }

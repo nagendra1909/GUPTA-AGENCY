@@ -1,7 +1,5 @@
 node_modules
 dist
-.git
-.gitignore
 README.md
 .env
 .env.local
@@ -38,8 +36,6 @@ load-ids.txt
 server
 tmp
 types
-.git
-.gitignore
 dist
 service
 tests

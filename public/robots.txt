@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.airavatamtravels.com/sitemap.xml
+Sitemap: https://www.guptasagency.com/sitemap.xml

@@ -15,7 +15,7 @@ const categories = [
       "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=340&h=240&fit=crop",
   },
   {
-    name: "Srikalahasti",
+    name: "Sri kalahasti",
     description: "Rahu-Ketu temple tours",
     icon: "🕉️",
     image:

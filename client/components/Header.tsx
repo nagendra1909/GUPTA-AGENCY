@@ -3,11 +3,12 @@ import { useState, useEffect } from "react";
 export default function Header() {
   const [activeSection, setActiveSection] = useState("home");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      const headerOffset = 90; // Height of sticky header
+      const headerOffset = 90;
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
@@ -16,15 +17,14 @@ export default function Header() {
         behavior: "smooth"
       });
       
-      // Close mobile menu after navigation
       setIsMobileMenuOpen(false);
     }
   };
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ["home", "bike-rentals", "about", "destinations", "packages", "fleet", "contact"];
-      const scrollPosition = window.scrollY + 150; // Offset for better detection
+      const sections = ["home", "about", "destinations", "packages", "fleet", "contact"];
+      const scrollPosition = window.scrollY + 150;
 
       for (const sectionId of sections) {
         const element = document.getElementById(sectionId);
@@ -36,213 +36,128 @@ export default function Header() {
           }
         }
       }
+
+      setScrolled(window.scrollY > 10);
     };
 
     window.addEventListener("scroll", handleScroll);
-    handleScroll(); // Initial check
+    handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <header className="w-full h-[90px] flex items-center justify-between px-4 sm:px-8 lg:px-24 relative border-b-2 border-[hsl(var(--temple-gold))/0.3] bg-[#F5E6B3] sticky top-0 z-50 shadow-sm">
-      <div className="flex items-center gap-2 sm:gap-3">
-        {/* Airavatam Elephant Logo */}
-        <div className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
-          <img 
-            src="/airavatam-logo.png" 
-            alt="Airavatam Travels" 
-            width={80}
-            height={80}
-            loading="eager"
-            className="w-full h-full object-contain"
-          />
-        </div>
-        <div>
+    <>
+      {/* Premium header with glassmorphism */}
+      <header className={`w-full h-[90px] flex items-center justify-between px-4 sm:px-8 lg:px-24 relative sticky top-0 z-50 smooth-transition ${
+        scrolled 
+          ? 'glassmorphism-dark shadow-xl' 
+          : 'bg-gradient-to-b from-[rgba(255,255,255,0.5)] to-[rgba(255,255,255,0)]'
+      }`}>
+        {/* Animated gradient border on scroll */}
+        {scrolled && (
+          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#34a870] to-transparent opacity-50"></div>
+        )}
+
+        {/* Logo and branding */}
+        <div className="flex items-center gap-2 sm:gap-3 relative z-10">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
+            <img 
+              src="/gupta_logo.png" 
+              alt="GUPTAS AGENCY" 
+              width={80}
+              height={80}
+              loading="eager"
+              className="w-full h-full object-contain filter drop-shadow-lg hover:drop-shadow-[0_0_8px_rgba(52,168,112,0.3)] smooth-transition"
+            />
+          </div>
           <button 
             onClick={() => scrollToSection('home')}
-            className="text-[hsl(var(--foreground))] font-['Playfair_Display'] text-lg sm:text-2xl font-bold block leading-tight hover:text-[hsl(var(--sacred-saffron))] transition-colors cursor-pointer"
+            className="hidden sm:block"
           >
-            Airavatam
+            <div>
+              <h1 className="text-[#1a4d32] font-['Playfair_Display'] text-lg sm:text-2xl font-bold leading-tight hover:text-[#34a870] smooth-transition cursor-pointer">
+                GUPTAS AGENCY
+              </h1>
+              <span className="text-[#34a870] text-[10px] sm:text-xs font-['Lato'] tracking-widest font-medium">
+                PREMIUM TRAVELS
+              </span>
+            </div>
           </button>
-          <span className="text-[hsl(var(--sacred-saffron))] text-[10px] sm:text-xs font-['Lato'] tracking-wider">
-            TRAVELS
-          </span>
         </div>
-      </div>
 
-      <nav className="hidden lg:flex items-center gap-10 relative">
-        <button
-          onClick={() => scrollToSection('home')}
-          className={`text-base font-['Lato'] font-medium relative group cursor-pointer transition-colors ${
-            activeSection === 'home' 
-              ? 'text-[hsl(var(--sacred-saffron))]' 
-              : 'text-[hsl(var(--foreground))] hover:text-[hsl(var(--sacred-saffron))]'
-          }`}
-        >
-          Home
-          <div className={`absolute bottom-[-6px] left-0 w-full h-0.5 bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] transition-transform ${
-            activeSection === 'home' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-          }`}></div>
-        </button>
-        
-        <button
-          onClick={() => scrollToSection('bike-rentals')}
-          className={`text-base font-['Lato'] font-medium relative group cursor-pointer transition-colors ${
-            activeSection === 'bike-rentals' 
-              ? 'text-[hsl(var(--sacred-saffron))]' 
-              : 'text-[hsl(var(--foreground))] hover:text-[hsl(var(--sacred-saffron))]'
-          }`}
-        >
-          Bike Rentals
-          <div className={`absolute bottom-[-6px] left-0 w-full h-0.5 bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] transition-transform ${
-            activeSection === 'bike-rentals' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-          }`}></div>
-        </button>
+        {/* Desktop Navigation */}
+        <nav className="hidden lg:flex items-center gap-1 relative z-10">
+          {[
+            { id: 'home', label: 'Home' },
+            { id: 'fleet', label: 'Our Fleet' },
+            { id: 'about', label: 'About Us' },
+            { id: 'destinations', label: 'Destinations' },
+            { id: 'packages', label: 'Packages' },
+          ].map((item) => (
+            <button
+              key={item.id}
+              onClick={() => scrollToSection(item.id)}
+              className={`px-4 py-2 text-sm xl:text-base font-['Lato'] font-medium relative group cursor-pointer smooth-transition ${
+                activeSection === item.id 
+                  ? 'text-[#34a870]' 
+                  : 'text-[#1a4d32] hover:text-[#34a870]'
+              }`}
+            >
+              {item.label}
+              <div className={`absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-[#34a870] to-transparent smooth-transition ${
+                activeSection === item.id 
+                  ? 'opacity-100 scale-x-100' 
+                  : 'opacity-0 scale-x-75 group-hover:opacity-100 group-hover:scale-x-100'
+              }`}></div>
+            </button>
+          ))}
+        </nav>
 
+        {/* Mobile menu button */}
         <button 
-          onClick={() => scrollToSection('fleet')}
-          className={`text-base font-['Lato'] font-medium relative group cursor-pointer transition-colors ${
-            activeSection === 'fleet' 
-              ? 'text-[hsl(var(--sacred-saffron))]' 
-              : 'text-[hsl(var(--foreground))] hover:text-[hsl(var(--sacred-saffron))]'
-          }`}
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="lg:hidden p-2 rounded-lg hover:bg-[#34a870]/10 smooth-transition relative z-10"
+          aria-label="Toggle menu"
         >
-          Car Fleet
-          <div className={`absolute bottom-[-6px] left-0 w-full h-0.5 bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] transition-transform ${
-            activeSection === 'fleet' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-          }`}></div>
+          {isMobileMenuOpen ? (
+            <svg className="w-6 h-6 text-[#34a870]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          ) : (
+            <svg className="w-6 h-6 text-[#34a870]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          )}
         </button>
-        
-        <button 
-          onClick={() => scrollToSection('about')}
-          className={`text-base font-['Lato'] font-medium relative group cursor-pointer transition-colors ${
-            activeSection === 'about' 
-              ? 'text-[hsl(var(--sacred-saffron))]' 
-              : 'text-[hsl(var(--foreground))] hover:text-[hsl(var(--sacred-saffron))]'
-          }`}
-        >
-          About Us
-          <div className={`absolute bottom-[-6px] left-0 w-full h-0.5 bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] transition-transform ${
-            activeSection === 'about' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-          }`}></div>
-        </button>
-        
-        <button
-          onClick={() => scrollToSection('destinations')}
-          className={`text-base font-['Lato'] font-medium relative group cursor-pointer transition-colors ${
-            activeSection === 'destinations' 
-              ? 'text-[hsl(var(--sacred-saffron))]' 
-              : 'text-[hsl(var(--foreground))] hover:text-[hsl(var(--sacred-saffron))]'
-          }`}
-        >
-          Destinations
-          <div className={`absolute bottom-[-6px] left-0 w-full h-0.5 bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] transition-transform ${
-            activeSection === 'destinations' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-          }`}></div>
-        </button>
-        
-        <button 
-          onClick={() => scrollToSection('packages')}
-          className={`text-base font-['Lato'] font-medium relative group cursor-pointer transition-colors ${
-            activeSection === 'packages' 
-              ? 'text-[hsl(var(--sacred-saffron))]' 
-              : 'text-[hsl(var(--foreground))] hover:text-[hsl(var(--sacred-saffron))]'
-          }`}
-        >
-          Packages
-          <div className={`absolute bottom-[-6px] left-0 w-full h-0.5 bg-gradient-to-r from-[hsl(var(--sacred-saffron))] to-[hsl(var(--kumkum-red))] transition-transform ${
-            activeSection === 'packages' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-          }`}></div>
-        </button>
-        
-        
-      </nav>
+      </header>
 
-      {/* Mobile Menu Button */}
-      <button 
-        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        className="lg:hidden p-2 rounded-lg hover:bg-[hsl(var(--sacred-saffron))/10] transition-colors"
-        aria-label="Toggle menu"
-      >
-        {isMobileMenuOpen ? (
-          <svg className="w-6 h-6 text-[hsl(var(--sacred-saffron))]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        ) : (
-          <svg className="w-6 h-6 text-[hsl(var(--sacred-saffron))]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        )}
-      </button>
-
-      {/* Mobile Menu */}
+      {/* Mobile menu with premium styling */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden absolute top-[90px] left-0 right-0 bg-[#F5E6B3] shadow-2xl border-b-2 border-[hsl(var(--temple-gold))/0.3]">
-          <nav className="flex flex-col p-4 space-y-1">
-            <button
-              onClick={() => scrollToSection('home')}
-              className={`text-left px-4 py-3 rounded-lg font-['Lato'] font-medium transition-all ${
-                activeSection === 'home' 
-                  ? 'bg-[hsl(var(--sacred-saffron))/10] text-[hsl(var(--sacred-saffron))]' 
-                  : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--sacred-saffron))/5]'
-              }`}
-            >
-              Home
-            </button>
-            <button 
-              onClick={() => scrollToSection('bike-rentals')}
-              className={`text-left px-4 py-3 rounded-lg font-['Lato'] font-medium transition-all ${
-                activeSection === 'bike-rentals' 
-                  ? 'bg-[hsl(var(--sacred-saffron))/10] text-[hsl(var(--sacred-saffron))]' 
-                  : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--sacred-saffron))/5]'
-              }`}
-            >
-              🏍️ Bike Rentals
-            </button>
-            <button 
-              onClick={() => scrollToSection('about')}
-              className={`text-left px-4 py-3 rounded-lg font-['Lato'] font-medium transition-all ${
-                activeSection === 'about' 
-                  ? 'bg-[hsl(var(--sacred-saffron))/10] text-[hsl(var(--sacred-saffron))]' 
-                  : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--sacred-saffron))/5]'
-              }`}
-            >
-              About Us
-            </button>
-            <button
-              onClick={() => scrollToSection('destinations')}
-              className={`text-left px-4 py-3 rounded-lg font-['Lato'] font-medium transition-all ${
-                activeSection === 'destinations' 
-                  ? 'bg-[hsl(var(--sacred-saffron))/10] text-[hsl(var(--sacred-saffron))]' 
-                  : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--sacred-saffron))/5]'
-              }`}
-            >
-              Destinations
-            </button>
-            <button 
-              onClick={() => scrollToSection('packages')}
-              className={`text-left px-4 py-3 rounded-lg font-['Lato'] font-medium transition-all ${
-                activeSection === 'packages' 
-                  ? 'bg-[hsl(var(--sacred-saffron))/10] text-[hsl(var(--sacred-saffron))]' 
-                  : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--sacred-saffron))/5]'
-              }`}
-            >
-              Packages
-            </button>
-            <button 
-              onClick={() => scrollToSection('fleet')}
-              className={`text-left px-4 py-3 rounded-lg font-['Lato'] font-medium transition-all ${
-                activeSection === 'fleet' 
-                  ? 'bg-[hsl(var(--sacred-saffron))/10] text-[hsl(var(--sacred-saffron))]' 
-                  : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--sacred-saffron))/5]'
-              }`}
-            >
-              Car Fleet
-            </button>
+        <div className="lg:hidden fixed top-[90px] left-0 right-0 glassmorphism-dark shadow-2xl z-40 animate-in fade-in slide-in-from-top-2 duration-300">
+          <nav className="flex flex-col p-4 space-y-2">
+            {[
+              { id: 'home', label: 'Home' },
+              { id: 'fleet', label: 'Car Fleet' },
+              { id: 'about', label: 'About Us' },
+              { id: 'destinations', label: 'Destinations' },
+              { id: 'packages', label: 'Packages' },
+            ].map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className={`text-left px-4 py-3 rounded-lg font-['Lato'] font-medium smooth-transition ${
+                  activeSection === item.id 
+                    ? 'bg-[#34a870]/15 text-[#34a870] border border-[#34a870]/40' 
+                    : 'text-[#1a4d32] hover:bg-[#34a870]/10 hover:text-[#34a870]'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }
